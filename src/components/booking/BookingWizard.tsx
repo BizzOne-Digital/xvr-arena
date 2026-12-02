@@ -62,7 +62,7 @@ export type WizardPlan = {
   kind: string;
 };
 
-type Slot = { startMinutes: number; label: string; remaining: number; available: boolean };
+type Slot = { startMinutes: number; label: string; remaining: number; playersLeft?: number; available: boolean };
 type Quote = {
   unitPriceCents: number;
   priceTbc: boolean;
@@ -153,6 +153,7 @@ export function BookingWizard({
     const min = Math.max(exp.minPlayers, game?.minPlayers ?? 1, game?.priceCents != null ? 1 : plan?.minPlayers ?? 1);
     let max = Math.min(exp.maxPlayers, game?.maxPlayers ?? Infinity, game?.priceCents != null ? Infinity : plan?.maxPlayers ?? Infinity);
     if (exp.capacityMode === "players" && slot) max = Math.min(max, slot.remaining);
+    if (slot?.playersLeft != null) max = Math.min(max, slot.playersLeft);
     return { min, max: Math.max(min, max), duration: game?.durationMin ?? plan?.durationMin ?? exp.defaultDurationMin };
   }, [exp, game, plan, slot]);
 
@@ -537,7 +538,7 @@ export function BookingWizard({
                         >
                           <span className="font-orbitron block text-base">{s.label}</span>
                           <span className="text-[11px] text-muted">
-                            {!s.available ? "Full" : exp?.capacityMode === "players" ? `${s.remaining} spots left` : "Available"}
+                            {!s.available ? "Full" : exp?.capacityMode === "players" ? `${s.remaining} spots left` : s.playersLeft != null && s.playersLeft < (exp?.maxPlayers ?? 0) ? `Up to ${s.playersLeft} players` : "Available"}
                           </span>
                         </button>
                       </li>

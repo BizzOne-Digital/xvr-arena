@@ -17,6 +17,8 @@ export interface IExperience {
   /** players = capacity counts people, private = one group occupies the whole resource. */
   capacityMode: "players" | "private";
   capacity: number;
+  /** Optional limit on total players across all groups sharing the resource at once. */
+  playerCapacity?: number;
   minPlayers: number;
   maxPlayers: number;
   defaultDurationMin: number;
@@ -43,6 +45,7 @@ const ExperienceSchema = new S<IExperience>(
     resourceKey: { type: String, required: true },
     capacityMode: { type: String, enum: ["players", "private"], default: "players" },
     capacity: { type: Number, default: 8, min: 1 },
+    playerCapacity: { type: Number, min: 1 },
     minPlayers: { type: Number, default: 1, min: 1 },
     maxPlayers: { type: Number, default: 8, min: 1 },
     defaultDurationMin: { type: Number, default: 30, min: 5 },

@@ -5,13 +5,13 @@ import { Booking, BookingHold, Payment, Promotion, type IBooking } from "../mode
 import { HttpError, randomToken } from "../security";
 import type { HoldInput } from "../validation";
 import {
-  capacityFor,
   coveredSlots,
   getAvailableSlots,
   loadBookingSettings,
   loadExperience,
   releaseBookingSlots,
-  reserveSlots,
+  reserveForBooking,
+  undoSlotKeys,
   unitsFor,
 } from "./availability";
 import { buildQuote } from "./pricing";
@@ -69,13 +69,7 @@ export async function createHold(input: HoldInput) {
 
   const units = unitsFor(exp, input.players);
   const minutes = coveredSlots(input.startMinutes, quote.durationMin, exp.bufferMin, settings.slotIntervalMin);
-  const slotKeys = await reserveSlots({
-    resourceKey: exp.resourceKey,
-    date: input.date,
-    minutes,
-    units,
-    capacity: capacityFor(exp),
-  });
+  const slotKeys = await reserveForBooking(exp, input.date, minutes, input.players);
 
   const startAt = zonedToUtc(input.date, input.startMinutes);
   const holdMinutes = Math.max(30, settings.holdMinutes); // Stripe sessions last at least 30 minutes
@@ -132,8 +126,7 @@ export async function createHold(input: HoldInput) {
     return { booking, quote, settings };
   } catch (err) {
     // Roll back the capacity reservation if the booking record could not be written.
-    const { SlotLedger } = await import("../models");
-    await SlotLedger.updateMany({ key: { $in: slotKeys } }, { $inc: { used: -units } });
+    await undoSlotKeys(slotKeys, units, input.players);
     throw err;
   }
 }
@@ -373,17 +366,12 @@ export async function rescheduleBooking(bookingId: string, date: string, startMi
   await releaseBookingSlots(booking._id);
   let newKeys: string[];
   try {
-    newKeys = await reserveSlots({
-      resourceKey: exp.resourceKey,
-      date,
-      minutes: coveredSlots(startMinutes, booking.durationMin, exp.bufferMin, settings.slotIntervalMin),
-      units: booking.units,
-      capacity: capacityFor(exp),
-    });
+    newKeys = await reserveForBooking(exp, date, coveredSlots(startMinutes, booking.durationMin, exp.bufferMin, settings.slotIntervalMin), booking.players);
   } catch (err) {
     // Put the original reservation back exactly as it was (it was ours a moment ago).
     const { SlotLedger } = await import("../models");
-    await SlotLedger.updateMany({ key: { $in: oldKeys } }, { $inc: { used: booking.units } });
+    await SlotLedger.updateMany({ key: { $in: oldKeys.filter((k) => !k.split("|")[0].endsWith("#players")) } }, { $inc: { used: booking.units } });
+    await SlotLedger.updateMany({ key: { $in: oldKeys.filter((k) => k.split("|")[0].endsWith("#players")) } }, { $inc: { used: booking.players } });
     await Booking.updateOne({ _id: booking._id }, { $set: { slotKeys: oldKeys } });
     throw err;
   }

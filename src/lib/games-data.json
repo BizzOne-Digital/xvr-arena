@@ -87,7 +87,7 @@
   "durationMin": 12,
   "minPlayers": 1,
   "maxPlayers": 6,
-  "videoUrl": "https://www.youtube.com/watch?v=RlCz-GHCyzs",
+  "videoUrl": "https://www.youtube.com/watch?v=Xwf42hKzbIg",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
   "image": "/images/games/arrowsong.webp"
@@ -106,7 +106,6 @@
   "durationMin": 12,
   "minPlayers": 1,
   "maxPlayers": 6,
-  "videoUrl": "https://www.youtube.com/watch?v=uoMs05AtEYU",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
   "image": "/images/games/arrowsong-dark-omen.webp"
@@ -241,7 +240,7 @@
   "durationMin": 10,
   "minPlayers": 1,
   "maxPlayers": 6,
-  "videoUrl": "https://www.youtube.com/watch?v=iotxmLcCR6w",
+  "videoUrl": "https://www.youtube.com/watch?v=rxvX6HY0jWM",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
   "image": "/images/games/cookd-up.webp"
@@ -300,7 +299,8 @@
   "maxPlayers": 6,
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
-  "image": "/images/games/cyber-shock.webp"
+  "image": "/images/games/cyber-shock.webp",
+  "videoUrl": "https://www.youtube.com/watch?v=RlCz-GHCyzs"
  },
  {
   "slug": "cyberclash",
@@ -366,7 +366,7 @@
   "durationMin": 12,
   "minPlayers": 1,
   "maxPlayers": 6,
-  "videoUrl": "https://www.youtube.com/watch?v=xy1wIvrTvqA",
+  "videoUrl": "https://www.youtube.com/watch?v=ArbOQp6h4So",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
   "image": "/images/games/dead-ahead.webp"
@@ -476,7 +476,7 @@
   "durationMin": 20,
   "minPlayers": 1,
   "maxPlayers": 6,
-  "videoUrl": "https://www.youtube.com/watch?v=rxvX6HY0jWM",
+  "videoUrl": "https://www.youtube.com/watch?v=cqW31TssZMs",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
   "image": "/images/games/espionage-express.webp"
@@ -721,7 +721,7 @@
   "durationMin": 20,
   "minPlayers": 1,
   "maxPlayers": 8,
-  "videoUrl": "https://www.youtube.com/watch?v=sFNROwf8XCM",
+  "videoUrl": "https://www.youtube.com/watch?v=pNNqvf0tll8",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
   "image": "/images/games/monkey-madness.webp"
@@ -921,7 +921,7 @@
   "durationMin": 12,
   "minPlayers": 2,
   "maxPlayers": 6,
-  "videoUrl": "https://www.youtube.com/watch?v=e166JrKFv90",
+  "videoUrl": "https://www.youtube.com/watch?v=xy1wIvrTvqA",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
   "image": "/images/games/quantum-arena.webp"
@@ -1171,7 +1171,7 @@
   "durationMin": 12,
   "minPlayers": 1,
   "maxPlayers": 8,
-  "videoUrl": "https://www.youtube.com/watch?v=pNNqvf0tll8",
+  "videoUrl": "https://www.youtube.com/watch?v=w1-JEMy2CDU",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
   "image": "/images/games/terminator-uprising.webp"
@@ -1268,7 +1268,7 @@
   "durationMin": 20,
   "minPlayers": 1,
   "maxPlayers": 6,
-  "videoUrl": "https://www.youtube.com/watch?v=w1-JEMy2CDU",
+  "videoUrl": "https://www.youtube.com/watch?v=uoMs05AtEYU",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
   "image": "/images/games/trials-of-atlantis.webp"
@@ -1286,7 +1286,7 @@
   "durationMin": 15,
   "minPlayers": 2,
   "maxPlayers": 8,
-  "videoUrl": "https://www.youtube.com/watch?v=ArbOQp6h4So",
+  "videoUrl": "https://www.youtube.com/watch?v=sFNROwf8XCM",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
   "image": "/images/games/versus.webp"
@@ -1338,7 +1338,7 @@
   "recommendedAge": "8+",
   "durationLabel": "30 min",
   "durationMin": 30,
-  "videoUrl": "https://www.youtube.com/watch?v=tc8Kh9HbhHE",
+  "videoUrl": "https://www.youtube.com/watch?v=iotxmLcCR6w",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
   "image": "/images/games/wayfinders.webp"
@@ -1358,7 +1358,7 @@
   "durationMin": 20,
   "minPlayers": 1,
   "maxPlayers": 8,
-  "videoUrl": "https://www.youtube.com/watch?v=sad-fL4zJsw",
+  "videoUrl": "https://www.youtube.com/watch?v=e166JrKFv90",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
   "image": "/images/games/wizard-academy.webp"

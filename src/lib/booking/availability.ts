@@ -76,8 +76,39 @@ export function coveredSlots(startMinutes: number, durationMin: number, bufferMi
 export function unitsFor(exp: Pick<IExperience, "capacityMode">, players: number) {
   return exp.capacityMode === "private" ? 1 : players;
 }
+/** Slot capacity: players (shared mode) or number of groups that can play at once (groups mode). */
 export function capacityFor(exp: Pick<IExperience, "capacityMode" | "capacity">) {
-  return exp.capacityMode === "private" ? 1 : exp.capacity;
+  return exp.capacityMode === "private" ? Math.max(1, exp.capacity || 1) : exp.capacity;
+}
+
+/** Groups mode can also cap the total players across all groups in the same slot. */
+const PLAYERS_SUFFIX = "#players";
+function playerLimit(exp: Pick<IExperience, "capacityMode" | "playerCapacity">) {
+  return exp.capacityMode === "private" && exp.playerCapacity ? exp.playerCapacity : null;
+}
+const isPlayerKey = (k: string) => k.split("|")[0].endsWith(PLAYERS_SUFFIX);
+
+/** Give back the capacity held by these ledger keys (group keys by `units`, player keys by `players`). */
+export async function undoSlotKeys(keys: string[], units: number, players: number) {
+  const groupKeys = keys.filter((k) => !isPlayerKey(k));
+  const playerKeys = keys.filter(isPlayerKey);
+  if (groupKeys.length) await SlotLedger.updateMany({ key: { $in: groupKeys }, used: { $gte: units } }, { $inc: { used: -units } });
+  if (playerKeys.length) await SlotLedger.updateMany({ key: { $in: playerKeys }, used: { $gte: players } }, { $inc: { used: -players } });
+}
+
+/** Reserve everything a booking needs: its group/players slots, plus total-player slots when configured. */
+export async function reserveForBooking(exp: IExperience, date: string, minutes: number[], players: number) {
+  const units = unitsFor(exp, players);
+  const keys = await reserveSlots({ resourceKey: exp.resourceKey, date, minutes, units, capacity: capacityFor(exp) });
+  const limit = playerLimit(exp);
+  if (!limit) return keys;
+  try {
+    const pk = await reserveSlots({ resourceKey: exp.resourceKey + PLAYERS_SUFFIX, date, minutes, units: players, capacity: limit });
+    return [...keys, ...pk];
+  } catch (err) {
+    await undoSlotKeys(keys, units, players);
+    throw err;
+  }
 }
 
 /* ------------------------------ Hold expiry sweep ------------------------------ */
@@ -90,7 +121,7 @@ export async function releaseBookingSlots(bookingId: unknown) {
     { new: false },
   ).lean();
   if (!prev) return;
-  await SlotLedger.updateMany({ key: { $in: prev.slotKeys }, used: { $gte: prev.units } }, { $inc: { used: -prev.units } });
+  await undoSlotKeys(prev.slotKeys, prev.units, prev.players);
 }
 
 const GRACE_MS = 2 * 60_000;
@@ -120,7 +151,7 @@ export async function releaseExpiredHolds(limit = 50) {
 
 /* -------------------------------- Availability -------------------------------- */
 
-export type SlotOption = { startMinutes: number; label: string; remaining: number; available: boolean };
+export type SlotOption = { startMinutes: number; label: string; remaining: number; playersLeft?: number; available: boolean };
 
 export async function getAvailableSlots(opts: {
   experience: IExperience;
@@ -144,15 +175,21 @@ export async function getAvailableSlots(opts: {
   const interval = settings.slotIntervalMin;
   const capacity = capacityFor(exp);
   const units = unitsFor(exp, players);
-  const ledger = await SlotLedger.find({ resourceKey: exp.resourceKey, date }).select("minutes used").lean();
-  const used = new Map(ledger.map((l) => [l.minutes, l.used]));
+  const limit = playerLimit(exp);
+  const playerResource = exp.resourceKey + PLAYERS_SUFFIX;
+  const ledger = await SlotLedger.find({ resourceKey: { $in: [exp.resourceKey, playerResource] }, date }).select("resourceKey minutes used").lean();
+  const used = new Map(ledger.filter((l) => l.resourceKey === exp.resourceKey).map((l) => [l.minutes, l.used]));
+  const usedPlayers = new Map(ledger.filter((l) => l.resourceKey === playerResource).map((l) => [l.minutes, l.used]));
 
   // When rescheduling, the booking's own current usage should not block itself.
   if (opts.ignoreBookingId) {
-    const own = await Booking.findById(opts.ignoreBookingId).select("slotKeys units").lean();
+    const own = await Booking.findById(opts.ignoreBookingId).select("slotKeys units players").lean();
     for (const k of own?.slotKeys ?? []) {
-      const [, d, m] = k.split("|");
-      if (d === date) used.set(Number(m), Math.max(0, (used.get(Number(m)) ?? 0) - (own?.units ?? 0)));
+      const [r, d, m] = k.split("|");
+      if (d !== date) continue;
+      const map = r.endsWith(PLAYERS_SUFFIX) ? usedPlayers : used;
+      const amount = r.endsWith(PLAYERS_SUFFIX) ? (own?.players ?? 0) : (own?.units ?? 0);
+      map.set(Number(m), Math.max(0, (map.get(Number(m)) ?? 0) - amount));
     }
   }
 
@@ -163,7 +200,14 @@ export async function getAvailableSlots(opts: {
     if (startAt.getTime() < earliest) continue;
     const covered = coveredSlots(start, durationMin, exp.bufferMin, interval);
     const remaining = Math.min(...covered.map((m) => capacity - (used.get(m) ?? 0)));
-    slots.push({ startMinutes: start, label: minutesToLabel(start), remaining, available: remaining >= units });
+    const playersLeft = limit ? Math.min(...covered.map((m) => limit - (usedPlayers.get(m) ?? 0))) : Infinity;
+    slots.push({
+      startMinutes: start,
+      label: minutesToLabel(start),
+      remaining,
+      playersLeft: Number.isFinite(playersLeft) ? playersLeft : undefined,
+      available: remaining >= units && playersLeft >= players,
+    });
   }
   return { open: true, slots };
 }

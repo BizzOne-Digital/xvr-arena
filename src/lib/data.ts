@@ -77,6 +77,7 @@ export type ExperienceDTO = {
   resourceKey: string;
   capacityMode: "players" | "private";
   capacity: number;
+  playerCapacity?: number;
   minPlayers: number;
   maxPlayers: number;
   defaultDurationMin: number;
