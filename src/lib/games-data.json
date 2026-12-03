@@ -108,7 +108,8 @@
   "maxPlayers": 6,
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
-  "image": "/images/games/arrowsong-dark-omen.webp"
+  "image": "/images/games/arrowsong-dark-omen.webp",
+  "videoUrl": "https://www.youtube.com/watch?v=ZObIUteeZuI"
  },
  {
   "slug": "atlantis",
@@ -513,8 +514,8 @@
  },
  {
   "slug": "huntervr",
-  "name": "HunterVR",
-  "description": "Step into the wild with HunterVR, a high-energy multiplayer VR game that puts your hunting skills to the test. Grab a bow, a rifle or dual pistols and compete across forests, open plains and snowy mountains. Track wildlife, steady your aim and climb the leaderboard with accurate shots, long-distance hits and headshots.\n\nTest your hunting skills in Realistic mode or jump into Arcade mode for a quicker round. Between hunts, blast tumbleweeds, smash snowmen and sharpen your aim in bonus target rounds.\n\nFor the fastest arcade action, jump into Rookie Rangers. Take on waves of bandits, UFOs and shooting targets in a high-score frenzy with no animal targets. Whether you're picking up a bow for the first time or coming back to beat your best score, every round gives you another shot at the top spot.\n\nStep in. Gear up. Take your shot.",
+  "name": "Hunter VR",
+  "description": "Step into the wild with Hunter VR, a high-energy multiplayer VR game that puts your hunting skills to the test. Grab a bow, a rifle or dual pistols and compete across forests, open plains and snowy mountains. Track wildlife, steady your aim and climb the leaderboard with accurate shots, long-distance hits and headshots.\n\nTest your hunting skills in Realistic mode or jump into Arcade mode for a quicker round. Between hunts, blast tumbleweeds, smash snowmen and sharpen your aim in bonus target rounds.\n\nFor the fastest arcade action, jump into Rookie Rangers. Take on waves of bandits, UFOs and shooting targets in a high-score frenzy with no animal targets. Whether you're picking up a bow for the first time or coming back to beat your best score, every round gives you another shot at the top spot.\n\nStep in. Gear up. Take your shot.",
   "categories": [
    "Action",
    "Multiplayer"
