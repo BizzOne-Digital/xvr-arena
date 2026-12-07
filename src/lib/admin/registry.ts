@@ -96,6 +96,7 @@ function fieldSchema(f: FieldDef): ZodTypeAny {
 export function resourceSchema(def: ResourceDef, partial = false) {
   const shape: Record<string, ZodTypeAny> = {};
   for (const f of def.fields) shape[f.name] = fieldSchema(f);
+  if (def.key === "pricing" && shape.days) shape.days = z.preprocess((v) => (Array.isArray(v) ? v.map(Number) : v), z.array(z.number().int().min(0).max(6)).max(7));
   const obj = z.object(shape).strip();
   return partial ? obj.partial() : obj;
 }

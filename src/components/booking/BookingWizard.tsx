@@ -51,6 +51,7 @@ export type WizardGame = {
   recommendedAge?: string;
 };
 export type WizardPlan = {
+  days?: number[];
   _id: string;
   experience: string;
   name: string;
@@ -144,6 +145,8 @@ export function BookingWizard({
   const exp = experiences.find((e) => e.slug === expSlug) ?? null;
   const expGames = useMemo(() => games.filter((g) => g.experience === expSlug), [games, expSlug]);
   const expPlans = useMemo(() => plans.filter((p) => p.experience === expSlug && p.kind === "standard"), [plans, expSlug]);
+  // Day-specific prices are chosen automatically from the booking date.
+  const choosablePlans = expPlans.filter((p) => !p.days?.length);
   const game = expGames.find((g) => g.slug === gameSlug) ?? null;
   const plan = expPlans.find((p) => p._id === planId) ?? (game?.priceCents != null ? null : expPlans[0] ?? null);
   const hasPricing = game?.priceCents != null || !!plan;
@@ -194,7 +197,7 @@ export function BookingWizard({
     try {
       const qs = new URLSearchParams({ experience: exp.slug, date, players: String(limits.min) });
       if (gameSlug) qs.set("game", gameSlug);
-      if (plan) qs.set("plan", plan._id);
+      if (plan && !plan.days?.length) qs.set("plan", plan._id);
       const r = await fetch(`/api/booking/availability?${qs}`);
       const d = await r.json();
       if (!r.ok) throw new Error(d.error);
@@ -214,7 +217,8 @@ export function BookingWizard({
       const q = await postJson<Quote>("/api/booking/quote", {
         experience: exp.slug,
         game: gameSlug,
-        pricingPlan: plan?._id ?? "",
+        pricingPlan: plan && !plan.days?.length ? plan._id : "",
+        date: date ?? undefined,
         players,
         isBirthday,
         promoCode,
@@ -257,7 +261,7 @@ export function BookingWizard({
       const res = await postJson<{ bookingNumber: string; token: string; booking: { holdExpiresAt?: string } }>("/api/booking/hold", {
         experience: exp.slug,
         game: gameSlug,
-        pricingPlan: plan?._id ?? "",
+        pricingPlan: plan && !plan.days?.length ? plan._id : "",
         date,
         startMinutes: slot.startMinutes,
         players,
@@ -439,11 +443,11 @@ export function BookingWizard({
                 </div>
               )}
 
-              {exp && !(game?.priceCents != null) && expPlans.length > 1 && (
+              {exp && !(game?.priceCents != null) && choosablePlans.length > 1 && (
                 <div>
                   <h3 className="mb-3 font-display text-xl font-bold uppercase">Session option</h3>
                   <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="radiogroup" aria-label="Session option">
-                    {expPlans.map((p) => {
+                    {choosablePlans.map((p) => {
                       const sel = (plan?._id ?? "") === p._id;
                       return (
                         <li key={p._id}>

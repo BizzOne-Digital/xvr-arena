@@ -101,6 +101,7 @@ export default async function GameDetail({ params }: { params: Promise<{ slug: s
         <Reveal>
           <h2 className="section-title text-3xl">About the game</h2>
           <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-ink/90">{game.description}</p>
+          <p className="mt-4 text-xs italic text-muted">Trailers shown are for reference only. Actual arena environment and equipment may vary.</p>
           {(yt || game.videoUrl) && (
             <div className="card-neon mt-8 overflow-hidden">
               {yt ? (

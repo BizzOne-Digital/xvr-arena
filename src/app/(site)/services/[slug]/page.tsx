@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Gallery } from "@/components/site/Gallery";
 import { GameCard } from "@/components/games/GameCard";
 import { CtaBand } from "@/components/site/CtaBand";
+import { EventInquiryForm } from "@/components/forms/EventInquiryForm";
 import { getExperience, getExperiences, getPricingPlans, getPublishedGames } from "@/lib/data";
 import { formatCAD } from "@/lib/utils";
 
@@ -46,7 +47,12 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
             <CalendarDays className="size-5" aria-hidden="true" /> Book {exp.shortName || exp.name}
           </Link>
         )}
-        {isParty && (
+        {!exp.bookable && (
+          <a href="#inquiry" className="btn btn-red">
+            Contact us for rates & availability
+          </a>
+        )}
+        {isParty && exp.bookable && (
           <Link href="/parties#inquiry" className="btn btn-cyan">
             Plan a party
           </Link>
@@ -101,7 +107,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
               ))}
             </ul>
           ) : (
-            <p className="mt-5 text-sm text-muted">Pricing is being finalized. Contact us for current rates.</p>
+            <p className="mt-5 text-sm text-muted">Contact us for rates and availability.</p>
           )}
           <Link href="/pricing" className="btn btn-ghost btn-sm mt-5 w-full">
             View all pricing
@@ -126,6 +132,18 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
         <section className="container-x pt-20">
           <SectionHeading title="Gallery" />
           <Gallery items={exp.gallery.map((image) => ({ image, alt: `${exp.name} at XVR` }))} />
+        </section>
+      )}
+
+      {!exp.bookable && (
+        <section id="inquiry" className="container-x scroll-mt-28 pt-20">
+          <div className="card-neon grid gap-10 p-6 sm:p-10 lg:grid-cols-[1fr_1.4fr]">
+            <div>
+              <h2 className="section-title text-4xl">Request a Quote</h2>
+              <p className="mt-4 text-muted">Tell us about your venue, date and group size and we&apos;ll get back to you with rates and availability.</p>
+            </div>
+            <EventInquiryForm defaultType="Mobile VR Arena (at your venue)" />
+          </div>
         </section>
       )}
 

@@ -15,6 +15,7 @@ export const POST = handle(async (req: Request) => {
     planId: input.pricingPlan || undefined,
     isBirthday: input.isBirthday,
     promoCode: input.promoCode || undefined,
+    date: input.date,
   });
   return ok(quote, { headers: { "Cache-Control": "no-store" } });
 });

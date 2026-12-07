@@ -15,11 +15,12 @@ export function GamesCatalog({ games }: { games: GameDTO[] }) {
   const [query, setQuery] = useState("");
 
   const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const q = norm(query.trim());
     return games.filter((g) => {
       if (filter !== "All Games" && !g.categories.includes(filter)) return false;
       if (!q) return true;
-      return [g.name, g.description, ...g.categories].some((v) => v?.toLowerCase().includes(q));
+      return [g.name, g.description, ...g.categories].some((v) => v && norm(v).includes(q));
     });
   }, [games, filter, query]);
 

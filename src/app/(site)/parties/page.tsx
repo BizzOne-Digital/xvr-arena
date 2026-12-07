@@ -76,7 +76,7 @@ export default async function PartiesPage() {
 
       <section className="container-x pt-20">
         <SectionHeading title="Party Experiences" subtitle="Mix and match experiences for your group." />
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {experiences.map((e) => (
             <li key={e.slug}>
               <ExperienceCard exp={e} />

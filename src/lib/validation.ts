@@ -69,7 +69,7 @@ export const quoteSchema = holdSchema.pick({
   players: true,
   isBirthday: true,
   promoCode: true,
-});
+}).extend({ date: dateStr.optional() });
 
 const shortText = (label: string, max = 120) => z.string().trim().min(1, `${label} is required`).max(max);
 

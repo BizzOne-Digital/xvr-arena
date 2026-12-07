@@ -126,6 +126,8 @@ export interface IPricingPlan {
   extras: string[];
   kind: "standard" | "group" | "birthday" | "seasonal";
   featured: boolean;
+  /** Weekdays this price applies to (0 = Sunday). Empty = every day. */
+  days?: number[];
   active: boolean;
   sortOrder: number;
 }
@@ -141,6 +143,7 @@ const PricingPlanSchema = new S<IPricingPlan>(
     maxPlayers: { type: Number, default: 8 },
     extras: { type: [String], default: [] },
     kind: { type: String, enum: ["standard", "group", "birthday", "seasonal"], default: "standard" },
+    days: { type: [Number], default: undefined },
     featured: { type: Boolean, default: false },
     active: { type: Boolean, default: true },
     sortOrder: { type: Number, default: 0 },

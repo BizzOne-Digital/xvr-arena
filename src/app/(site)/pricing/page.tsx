@@ -85,6 +85,7 @@ export default async function PricingPage() {
             </section>
           ))}
           <section className="container-x pt-12">
+            <p className="mb-2 text-sm text-muted">For other experiences, games, group and private events, please contact us for current rates.</p>
             <p className="text-sm text-muted">
               {settings.taxRatePercent > 0 ? `${settings.taxLabel} (${settings.taxRatePercent}%) are added at checkout.` : "Applicable taxes, if any, are shown at checkout."}
               {settings.bookingFeeCents > 0 && ` A booking fee of ${formatCAD(settings.bookingFeeCents)} applies.`}
@@ -111,11 +112,11 @@ function PlanCard({
       <h3 className="font-display text-2xl font-bold uppercase">{plan.name}</h3>
       <p className="mt-3">
         <span className="font-orbitron text-4xl font-semibold text-cyan text-glow-cyan">{formatCAD(plan.priceCents)}</span>
-        <span className="ml-2 text-sm text-muted">/ {plan.unit === "person" ? "person" : "session"}</span>
+        <span className="ml-2 text-sm text-muted">/ {plan.unit === "person" ? "person" : plan.durationMin === 60 ? "hour" : "session"}</span>
       </p>
       <ul className="mt-5 space-y-2 text-sm text-muted">
         <li className="flex items-center gap-2">
-          <Clock className="size-4 text-cyan" aria-hidden="true" /> {plan.durationMin} minute session
+          <Clock className="size-4 text-cyan" aria-hidden="true" /> {plan.durationMin === 60 ? "Per hour" : `${plan.durationMin} minute session`}
         </li>
         <li className="flex items-center gap-2">
           <Users className="size-4 text-cyan" aria-hidden="true" />

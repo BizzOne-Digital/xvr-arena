@@ -548,6 +548,24 @@
   "image": "/images/games/insanity-the-haunting.webp"
  },
  {
+  "slug": "kids-mini-game-collection",
+  "name": "Kids Mini-Game Collection",
+  "description": "A collection of bite-sized VR games built to get younger players straight into the action. No controllers, no complicated interactions and no lengthy explanations. Just put on a headset and play.\n\nDesigned around natural movement, every game gets players exploring the arena, dodging obstacles, chasing objectives and interacting with the virtual world. Simple to learn, quick to play and packed with variety.\n\nBanana Beats: Dance, slide, jump and duck to the beat with DJ Kong! Avoid the incoming beats to build up a combo and compete for the top spot on the leaderboard.\n\nCauldron Chaos: Work together to stop the ghouls from spoiling the wizard's magic potion, protecting the cauldron from incoming waves of ghosts.\n\nVolcanic Blast: Dodge the pillars of lava in this twist on the classic floor-is-lava game. Play as goofy goblins and aim for the highest score to impress the Goblin King!\n\nMansion of Madness: Suck up ghosts with your magic vase and show the wizard who's the best ghoul catcher around!",
+  "categories": [
+   "Family",
+   "Kids",
+   "Multiplayer"
+  ],
+  "recommendedAge": "7+",
+  "durationLabel": "Flexible",
+  "minPlayers": 2,
+  "maxPlayers": 12,
+  "videoUrl": "https://player.vimeo.com/video/1223333177?h=5233f8ae8d",
+  "provider": "Spawnpoint",
+  "providerUrl": "https://spawnpoint.io/games/kids",
+  "image": "/images/games/kids-mini-game-collection.webp"
+ },
+ {
   "slug": "kitchen-panic",
   "name": "Kitchen Panic",
   "description": "In this family-friendly freeroam cooking game, you’ll be transported to different Parisian restaurants under the mantle of Chef François.\n\nYou’ll start slow with simple orders and a few ingredients. As you work your way up the ladder, you’ll get promoted to new kitchens with increasing difficulty, additional ingredients, and unexpected hazards.\n\nDo you have what it takes to become a true chef? Find out in Kitchen Panic!\n\nIn this family-friendly cooperative experience, you’ll be transported to different Parisian restaurants under the mantle of Chef François.\n\nPrepare and serve dishes in time to satisfy your customers. Unlock new kitchen with new hazards and become a true chef!\n\nChoose your favorite kitchen from the story mode and hone your craft!\n\nDo you have what it takes to become a true chef? Forge your own path and find out!\n\nIn this game mode, the kitchen difficulty level is selected by the players.\n\nAre you up for a challenge? Choose your kitchen and survive as long as you can!\n\nIf you don’t serve a customer in time, you get a strike. And, after three strikes, you’re out! How long can you last?\n\nShow off your cooking skills! Choose your favorite kitchen and achieve the highest score.\n\nFollow the recipes, prepare the dishes and serve them in time.",
@@ -730,7 +748,7 @@
  {
   "slug": "nanoclash",
   "name": "NanoClash",
-  "description": "NanoClash is a large-scale competitive free-roam VR experience that links two arenas together into a single game, effectively doubling player capacity and creating an epic arena-versus-arena battle. Each arena becomes its own team, with players working together to capture powerups, and overcome their opponents, resulting in is a fast-paced experience that combines teamwork, communication, and friendly competition in a way that simply isn't possible in a single arena.\n\nWith capacity for larger groups without the need for one giant arena, NanoClash is a fantastic choice for birthday parties, corporate events, school trips, and team-building activities. Friends, colleagues, and family members can split into opposing teams and compete for victory, creating memorable moments, plenty of laughs, and the perfect excuse for a rematch once the battle is over.\n\nDon't have two arenas? Check out NanoClash's single-arena sibling RoboClash for a Player vs. AI take on the experience.",
+  "description": "NanoClash is a large-scale competitive free-roam VR experience that links two arenas together into a single game, effectively doubling player capacity and creating an epic arena-versus-arena battle. Each arena becomes its own team, with players working together to capture powerups, and overcome their opponents, resulting in is a fast-paced experience that combines teamwork, communication, and friendly competition in a way that simply isn't possible in a single arena.\n\nWith capacity for larger groups without the need for one giant arena, NanoClash is a fantastic choice for birthday parties, corporate events, school trips, and team-building activities. Friends, colleagues, and family members can split into opposing teams and compete for victory, creating memorable moments, plenty of laughs, and the perfect excuse for a rematch once the battle is over.",
   "categories": [
    "Action",
    "Multiplayer"
@@ -908,6 +926,26 @@
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/precise-force/",
   "image": "/images/games/precise-force.webp"
+ },
+ {
+  "slug": "prismatic-tower",
+  "name": "Prismatic Tower",
+  "description": "Explore a mysterious, magical tower floor by floor, solving environmental puzzles and uncovering the secrets of ancient prisms. Only through teamwork can players reach the top and unlock the final challenge.\n\nPrismatic Tower is a cooperative, story-driven puzzle game designed for teams of 2 to 4 players. Split into two separate rooms, each team sees only part of the full picture. Success requires communication, coordination, and clever thinking.",
+  "categories": [
+   "Adventure",
+   "Escape Room",
+   "Family",
+   "Multiplayer"
+  ],
+  "recommendedAge": "10+",
+  "durationLabel": "45-55 min",
+  "durationMin": 55,
+  "minPlayers": 2,
+  "maxPlayers": 4,
+  "videoUrl": "https://player.vimeo.com/video/1251308334?h=9e23fe461e",
+  "provider": "Spawnpoint",
+  "providerUrl": "https://spawnpoint.io/games/prismatic-tower",
+  "image": "/images/games/prismatic-tower.webp"
  },
  {
   "slug": "quantum-arena",

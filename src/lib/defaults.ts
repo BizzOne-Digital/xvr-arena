@@ -38,7 +38,7 @@ export const DEFAULT_SETTINGS = {
   country: "Canada",
   entranceNote: "Rear entrance from St. Matthews Avenue",
   mapsQuery: "551 Ferry Road, Winnipeg, MB, Canada",
-  hoursConfirmed: false,
+  hoursConfirmed: true,
   hoursNote: "Business hours are awaiting confirmation. Please call or email us before visiting.",
   social: {},
   logoUrl: "",
@@ -64,12 +64,12 @@ export type SettingsShape = typeof DEFAULT_SETTINGS & {
   social: { facebook?: string; instagram?: string; tiktok?: string; youtube?: string };
 };
 
-/** Weekly hours are a scheduling DRAFT until the client confirms (hoursConfirmed=false). */
+/** Confirmed by the client: Mon closed, Tue-Fri 5pm-10pm, Sat-Sun 12pm-10pm. */
 export const DEFAULT_WEEKLY_HOURS = [0, 1, 2, 3, 4, 5, 6].map((day) => ({
   day,
-  open: true,
-  openTime: day === 0 || day === 6 ? "11:00" : "15:00",
-  closeTime: day === 5 || day === 6 ? "23:00" : "21:00",
+  open: day !== 1,
+  openTime: day === 0 || day === 6 ? "12:00" : "17:00",
+  closeTime: "22:00",
 }));
 
 export const DEFAULT_EXPERIENCES = [
@@ -190,6 +190,34 @@ export const DEFAULT_EXPERIENCES = [
     isPrivateEvent: true,
     highlights: ["Private celebration space", "Pairs with VR sessions", "Birthdays & team events"],
     sortOrder: 5,
+  },
+  {
+    slug: "mobile-vr-arena",
+    name: "Mobile Free-Roaming Virtual & Mixed Reality Arena",
+    shortName: "Mobile VR Arena",
+    tagline: "Skip the travel. We bring the arena to you.",
+    description:
+      "Skip the travel. We deliver an immersive, untethered VR and MR experience directly to your venue.",
+    longDescription:
+      "Skip the travel. We deliver an immersive, untethered VR and MR experience directly to your venue. Ideal for school gyms, community centres, corporate conference rooms, parks, large backyards, and remote communities.",
+    icon: "Truck",
+    image: IMG.event,
+    featured: false,
+    resourceKey: "mobile-arena",
+    capacityMode: "private" as const,
+    capacity: 1,
+    minPlayers: 1,
+    maxPlayers: 12,
+    defaultDurationMin: 120,
+    bufferMin: 0,
+    bookable: false,
+    isPrivateEvent: true,
+    highlights: [
+      "Minimum space: 5 × 5 meters (16.4 × 16.4 feet)",
+      "Connectivity: zero internet access required",
+      "Ideal for school gyms, community centres, conference rooms, parks, large backyards and remote communities",
+    ],
+    sortOrder: 6,
   },
 ];
 
@@ -384,3 +412,37 @@ export const WAIVER_DRAFT_BODY = `DRAFT WAIVER — NOT FOR PUBLICATION
 This area holds the waiver text. XVR must paste the waiver wording approved by its legal advisor here before publishing.
 
 Do not publish this placeholder.`;
+
+/** Prices confirmed by the client. Used until pricing plans are saved in the Admin Portal. */
+export const DEFAULT_PRICING_PLANS = [
+  {
+    _id: "golf-tue-thu",
+    experience: "golf-simulator",
+    name: "Tuesday to Thursday",
+    durationMin: 60,
+    priceCents: 3000,
+    unit: "session" as const,
+    minPlayers: 1,
+    maxPlayers: 4,
+    extras: [],
+    kind: "standard",
+    featured: false,
+    days: [2, 3, 4],
+    sortOrder: 1,
+  },
+  {
+    _id: "golf-fri-sun",
+    experience: "golf-simulator",
+    name: "Friday to Sunday",
+    durationMin: 60,
+    priceCents: 3500,
+    unit: "session" as const,
+    minPlayers: 1,
+    maxPlayers: 4,
+    extras: [],
+    kind: "standard",
+    featured: false,
+    days: [5, 6, 0],
+    sortOrder: 2,
+  },
+];

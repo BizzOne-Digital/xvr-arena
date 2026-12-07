@@ -1,4 +1,5 @@
 import "server-only";
+import { isValidObjectId } from "mongoose";
 import crypto from "node:crypto";
 import { connectDB } from "../db";
 import { Booking, BookingHold, Payment, Promotion, type IBooking } from "../models";
@@ -53,6 +54,7 @@ export async function createHold(input: HoldInput) {
     planId: input.pricingPlan || undefined,
     isBirthday: input.isBirthday,
     promoCode: input.promoCode || undefined,
+    date: input.date,
   });
 
   const { slots, open, reason } = await getAvailableSlots({
@@ -86,7 +88,7 @@ export async function createHold(input: HoldInput) {
           experienceName: exp.name,
           game: quote.game?.slug,
           gameName: quote.game?.name,
-          pricingPlan: quote.planId,
+          pricingPlan: quote.planId && isValidObjectId(quote.planId) ? quote.planId : undefined,
           resourceKey: exp.resourceKey,
           date: input.date,
           startMinutes: input.startMinutes,

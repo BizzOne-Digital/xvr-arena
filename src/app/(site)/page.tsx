@@ -33,7 +33,7 @@ export default async function HomePage() {
       {/* Experiences */}
       <section className="container-x pt-20" aria-labelledby="experiences">
         <SectionHeading title={home.experiencesTitle} subtitle={home.experiencesSubtitle} />
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {experiences.map((exp, i) => (
             <Reveal as="li" key={exp.slug} delay={i * 0.07}>
               <ExperienceCard exp={exp} />

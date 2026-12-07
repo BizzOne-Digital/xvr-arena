@@ -31,7 +31,7 @@ export const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-export const EVENT_TYPES = ["Birthday Party", "Corporate Team Building", "Private Group Event", "School / Youth Group", "Other"] as const;
+export const EVENT_TYPES = ["Birthday Party", "Corporate Team Building", "Private Group Event", "School / Youth Group", "Mobile VR Arena (at your venue)", "Other"] as const;
 
 export const BOOKING_STATUS_LABELS: Record<string, string> = {
   held: "Checkout in progress",

@@ -4,6 +4,8 @@ import { connectDB } from "../db";
 import { CATALOG_GAMES } from "../games-catalog";
 import { Game, PricingPlan, Promotion, type IExperience, type IGame, type IPricingPlan, type IPromotion } from "../models";
 import { HttpError } from "../security";
+import { DEFAULT_PRICING_PLANS } from "../defaults";
+import { weekdayOf } from "../utils";
 import type { BookingSettings } from "./availability";
 
 export type Quote = {
@@ -26,7 +28,7 @@ export type Quote = {
   game?: { slug: string; name: string };
 };
 
-export async function resolveOffering(exp: IExperience, gameSlug?: string, planId?: string) {
+export async function resolveOffering(exp: IExperience, gameSlug?: string, planId?: string, date?: string) {
   await connectDB();
   let game: (Partial<IGame> & Pick<IGame, "slug" | "name" | "experience">) | null = null;
   if (gameSlug) {
@@ -35,15 +37,24 @@ export async function resolveOffering(exp: IExperience, gameSlug?: string, planI
     if (!game) throw new HttpError(404, "This game is not available.");
     if (game.experience !== exp.slug) throw new HttpError(400, "This game is not played in the selected experience.");
   }
-  let plan: (IPricingPlan & { _id: unknown }) | null = null;
+  type Plan = Pick<IPricingPlan, "durationMin" | "priceCents" | "unit" | "minPlayers" | "maxPlayers" | "days"> & { _id: unknown };
+  const useDefaults = (await PricingPlan.estimatedDocumentCount()) === 0;
+  const all: Plan[] = useDefaults
+    ? DEFAULT_PRICING_PLANS.filter((p) => p.experience === exp.slug)
+    : await PricingPlan.find({ experience: exp.slug, active: true }).sort({ sortOrder: 1 }).lean();
+  const weekday = date ? weekdayOf(date) : null;
+  const fitsDay = (p: Plan) => !p.days?.length || weekday == null || p.days.includes(weekday);
+  let plan: Plan | null = null;
   if (planId) {
-    if (!isValidObjectId(planId)) throw new HttpError(400, "Invalid pricing option.");
-    plan = await PricingPlan.findOne({ _id: planId, experience: exp.slug, active: true }).lean();
+    if (!useDefaults && !isValidObjectId(planId)) throw new HttpError(400, "Invalid pricing option.");
+    plan = all.find((p) => String(p._id) === planId) ?? null;
     if (!plan) throw new HttpError(404, "This pricing option is no longer available.");
+    // A day-specific price picked for another day: use that day's price instead.
+    if (!fitsDay(plan)) plan = all.find((p) => fitsDay(p) && p.durationMin === plan!.durationMin) ?? plan;
   }
   if (!plan && !(game?.priceCents != null)) {
-    // Fall back to the first active plan for the experience.
-    plan = await PricingPlan.findOne({ experience: exp.slug, active: true, kind: "standard" }).sort({ sortOrder: 1 }).lean();
+    const standard = useDefaults ? all : await PricingPlan.find({ experience: exp.slug, active: true, kind: "standard" }).sort({ sortOrder: 1 }).lean();
+    plan = standard.find(fitsDay) ?? null;
   }
 
   // No published price yet: the booking is taken as a request and staff confirm the price.
@@ -90,7 +101,7 @@ export async function buildQuote(opts: {
   date?: string;
 }): Promise<Quote> {
   const { exp, settings, players } = opts;
-  const o = await resolveOffering(exp, opts.gameSlug, opts.planId);
+  const o = await resolveOffering(exp, opts.gameSlug, opts.planId, opts.date);
   if (players < o.minPlayers) throw new HttpError(400, `This option requires at least ${o.minPlayers} player(s).`);
   if (players > o.maxPlayers) throw new HttpError(400, `This option allows up to ${o.maxPlayers} player(s).`);
 

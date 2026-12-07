@@ -21,6 +21,7 @@ import {
   DEFAULT_HOME,
   DEFAULT_LEGAL,
   DEFAULT_PARTIES,
+  DEFAULT_PRICING_PLANS,
   DEFAULT_PROMOTIONS,
   DEFAULT_SETTINGS,
   DEFAULT_WEEKLY_HOURS,
@@ -122,6 +123,7 @@ export type PricingPlanDTO = {
   extras: string[];
   kind: string;
   featured: boolean;
+  days?: number[];
 };
 export type PromotionDTO = {
   _id?: string;
@@ -153,7 +155,7 @@ export const getSettings = unstable_cache(
       DEFAULT_SETTINGS as SettingsShape,
       "settings",
     ),
-  ["settings"],
+  ["settings-v2"],
   { tags: [TAGS.settings], revalidate: REVALIDATE },
 );
 
@@ -167,7 +169,7 @@ export const getWeeklyHours = unstable_cache(
       DEFAULT_WEEKLY_HOURS,
       "hours",
     ),
-  ["weekly-hours"],
+  ["weekly-hours-v2"],
   { tags: [TAGS.availability], revalidate: REVALIDATE },
 );
 
@@ -182,7 +184,7 @@ export const getExperiences = unstable_cache(
       DEFAULT_EXPERIENCES as ExperienceDTO[],
       "experiences",
     ),
-  ["experiences"],
+  ["experiences-v2"],
   { tags: [TAGS.experiences], revalidate: REVALIDATE },
 );
 
@@ -218,11 +220,14 @@ export async function getGame(slug: string) {
 export const getPricingPlans = unstable_cache(
   async (): Promise<PricingPlanDTO[]> =>
     safe(
-      async () => toPlain<PricingPlanDTO[]>(await PricingPlan.find({ active: true }).sort({ sortOrder: 1 }).lean()),
-      [],
+      async () =>
+        (await PricingPlan.estimatedDocumentCount()) === 0
+          ? (DEFAULT_PRICING_PLANS as PricingPlanDTO[])
+          : toPlain<PricingPlanDTO[]>(await PricingPlan.find({ active: true }).sort({ sortOrder: 1 }).lean()),
+      DEFAULT_PRICING_PLANS as PricingPlanDTO[],
       "pricing",
     ),
-  ["pricing-plans"],
+  ["pricing-plans-v2"],
   { tags: [TAGS.pricing], revalidate: REVALIDATE },
 );
 
