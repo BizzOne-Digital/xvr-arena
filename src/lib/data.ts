@@ -207,7 +207,7 @@ export const getPublishedGames = unstable_cache(
       STARTER_GAMES,
       "games",
     ),
-  ["games-published-v2"],
+  ["games-published-v3"],
   { tags: [TAGS.games], revalidate: REVALIDATE },
 );
 

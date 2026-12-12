@@ -18,7 +18,8 @@
   "videoUrl": "https://player.vimeo.com/video/1181587748?h=fade532244",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/abyss-vault",
-  "image": "/images/games/abyss-vault.webp"
+  "image": "/images/games/abyss-vault.webp",
+  "priceCents": 2500
  },
  {
   "slug": "aim-assault",
@@ -36,7 +37,8 @@
   "videoUrl": "https://player.vimeo.com/video/1187023745?h=75c2e1dc87",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/aim-assault",
-  "image": "/images/games/aim-assault.webp"
+  "image": "/images/games/aim-assault.webp",
+  "priceCents": 1000
  },
  {
   "slug": "alice-in-wonderland",
@@ -53,7 +55,9 @@
   "videoUrl": "https://www.youtube.com/watch?v=Dnf1eCZ8sdo",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/alice-in-wonderland/",
-  "image": "/images/games/alice-in-wonderland.webp"
+  "image": "/images/games/alice-in-wonderland.webp",
+  "priceCents": 3000,
+  "recommendedAge": "13+"
  },
  {
   "slug": "arctic-olympics",
@@ -64,14 +68,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "7+",
-  "durationLabel": "5-20 min",
-  "durationMin": 20,
+  "durationLabel": "30 min",
+  "durationMin": 30,
   "minPlayers": 2,
   "maxPlayers": 8,
   "videoUrl": "https://player.vimeo.com/video/987116513?h=1a05b5a545",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/arcticolympics",
-  "image": "/images/games/arctic-olympics.webp"
+  "image": "/images/games/arctic-olympics.webp",
+  "priceCents": 2500
  },
  {
   "slug": "arrowsong",
@@ -83,14 +88,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "6+",
-  "durationLabel": "10-12 min per Level",
-  "durationMin": 12,
+  "durationLabel": "10 min",
+  "durationMin": 10,
   "minPlayers": 1,
   "maxPlayers": 6,
   "videoUrl": "https://www.youtube.com/watch?v=Xwf42hKzbIg",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
-  "image": "/images/games/arrowsong.webp"
+  "image": "/images/games/arrowsong.webp",
+  "priceCents": 1000
  },
  {
   "slug": "arrowsong-dark-omen",
@@ -102,14 +108,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "8+",
-  "durationLabel": "10-12 min per Level",
-  "durationMin": 12,
+  "durationLabel": "10 min",
+  "durationMin": 10,
   "minPlayers": 1,
   "maxPlayers": 6,
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
   "image": "/images/games/arrowsong-dark-omen.webp",
-  "videoUrl": "https://www.youtube.com/watch?v=ZObIUteeZuI"
+  "videoUrl": "https://www.youtube.com/watch?v=ZObIUteeZuI",
+  "priceCents": 1000
  },
  {
   "slug": "atlantis",
@@ -121,15 +128,16 @@
    "Family",
    "Multiplayer"
   ],
-  "recommendedAge": "7+",
-  "durationLabel": "40-60 min",
+  "recommendedAge": "12+",
+  "durationLabel": "60 min",
   "durationMin": 60,
   "minPlayers": 2,
-  "maxPlayers": 8,
+  "maxPlayers": 2,
   "videoUrl": "https://player.vimeo.com/video/1243747550?h=f5aeda9c28",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/atlantis",
-  "image": "/images/games/atlantis.webp"
+  "image": "/images/games/atlantis.webp",
+  "priceCents": 4000
  },
  {
   "slug": "b-block-breakout",
@@ -150,7 +158,8 @@
   "videoUrl": "https://player.vimeo.com/video/836085186?h=fade532244",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/bblock-breakout",
-  "image": "/images/games/b-block-breakout.webp"
+  "image": "/images/games/b-block-breakout.webp",
+  "priceCents": 3000
  },
  {
   "slug": "beyond-medusas-gate",
@@ -166,11 +175,33 @@
   "durationLabel": "50-60 min",
   "durationMin": 60,
   "minPlayers": 2,
-  "maxPlayers": 4,
+  "maxPlayers": 2,
   "videoUrl": "https://player.vimeo.com/video/1177758257?h=9bd1d339df",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/beyond-medusas-gate",
-  "image": "/images/games/beyond-medusas-gate.webp"
+  "image": "/images/games/beyond-medusas-gate.webp",
+  "priceCents": 4000
+ },
+ {
+  "slug": "the-break-in",
+  "name": "The Break-In",
+  "description": "Crompton Bank. Middle of the night. A heavily armed gang hits hard and vanishes without a trace. What they left behind? A breached vault... and a trail of questions. You're part of an elite Special Forces unit: together, you'll investigate the scene, track digital evidence and unravel the gang's next move before they strike again.\n\nTeamwork is your only weapon.",
+  "categories": [
+   "Action",
+   "Adventure",
+   "Escape Room",
+   "Multiplayer"
+  ],
+  "recommendedAge": "12+",
+  "durationLabel": "30 min",
+  "durationMin": 30,
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "videoUrl": "https://player.vimeo.com/video/1198386977?h=b5a8b36662",
+  "provider": "Spawnpoint",
+  "providerUrl": "https://spawnpoint.io/games/the-breakin",
+  "image": "/images/games/the-break-in.webp",
+  "priceCents": 2500
  },
  {
   "slug": "carnival-showdown",
@@ -181,13 +212,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "7+",
-  "durationLabel": "Flexible",
+  "durationLabel": "30 min",
   "minPlayers": 2,
   "maxPlayers": 4,
   "videoUrl": "https://player.vimeo.com/video/1198368592?h=b1ae75cbf4",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/carnival-showdown",
-  "image": "/images/games/carnival-showdown.webp"
+  "image": "/images/games/carnival-showdown.webp",
+  "priceCents": 2500,
+  "durationMin": 30
  },
  {
   "slug": "castle-crusade",
@@ -205,7 +238,8 @@
   "videoUrl": "https://player.vimeo.com/video/1222050630?h=1c5a20a2c9",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/castle-crusade",
-  "image": "/images/games/castle-crusade.webp"
+  "image": "/images/games/castle-crusade.webp",
+  "priceCents": 1000
  },
  {
   "slug": "chronosphere",
@@ -221,11 +255,12 @@
   "durationLabel": "45-55 min",
   "durationMin": 55,
   "minPlayers": 2,
-  "maxPlayers": 6,
+  "maxPlayers": 2,
   "videoUrl": "https://player.vimeo.com/video/1099617445?h=ddbcd8a313",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/chronosphere",
-  "image": "/images/games/chronosphere.webp"
+  "image": "/images/games/chronosphere.webp",
+  "priceCents": 4000
  },
  {
   "slug": "cookd-up",
@@ -237,14 +272,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "6+",
-  "durationLabel": "5-10 min per Level",
+  "durationLabel": "10 min",
   "durationMin": 10,
   "minPlayers": 1,
   "maxPlayers": 6,
   "videoUrl": "https://www.youtube.com/watch?v=rxvX6HY0jWM",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
-  "image": "/images/games/cookd-up.webp"
+  "image": "/images/games/cookd-up.webp",
+  "priceCents": 1000
  },
  {
   "slug": "cops-vs-robbers",
@@ -263,11 +299,12 @@
   "videoUrl": "https://player.vimeo.com/video/1183438306?h=fade532244",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/copsvsrobbers",
-  "image": "/images/games/cops-vs-robbers.webp"
+  "image": "/images/games/cops-vs-robbers.webp",
+  "priceCents": 1000
  },
  {
   "slug": "corsairs-curse",
-  "name": "Corsair's Curse",
+  "name": "The Corsair's Curse",
   "description": "Jump aboard a mysterious galleon, looking for the Corsair's treasure. Alas! The Corsair appears and brings his curse upon you: you now look like tiny wooden idols. And if you are not able to solve the many puzzles and challenges that await you in the galleon, you and your friends shall become part of the Corsair's idols collection for all eternity!",
   "categories": [
    "Adventure",
@@ -276,14 +313,53 @@
    "Multiplayer"
   ],
   "recommendedAge": "7+",
-  "durationLabel": "30 min",
-  "durationMin": 30,
+  "durationLabel": "40 min",
+  "durationMin": 40,
   "minPlayers": 2,
-  "maxPlayers": 4,
+  "maxPlayers": 2,
   "videoUrl": "https://player.vimeo.com/video/1183447155?h=7f5bf5f8c3",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/corsairs-curse",
-  "image": "/images/games/corsairs-curse.webp"
+  "image": "/images/games/corsairs-curse.webp",
+  "priceCents": 3000
+ },
+ {
+  "slug": "cyberclash",
+  "name": "Cyber Clash",
+  "description": "Grab your blasters, shoot your opponents and climb the ranks in this competitive shooter.\n\nExplore massive environements covering different themes. Discover a space station, an ancient temple or a pirate bay.\n\nUse the environment to your advantage, find power-ups and new weapons. Compete against other players in multiple games and become the Champion of the Arena.",
+  "categories": [
+   "Action",
+   "Adventure",
+   "Multiplayer"
+  ],
+  "durationLabel": "30 min",
+  "minPlayers": 2,
+  "maxPlayers": 10,
+  "videoUrl": "https://www.youtube.com/watch?v=qQX3nCtZXFo",
+  "provider": "VEX Play",
+  "providerUrl": "https://vex-play.com/games/cyberclash-deathmatch-series/",
+  "image": "/images/games/cyberclash.webp",
+  "priceCents": 2500,
+  "durationMin": 30,
+  "recommendedAge": "8+"
+ },
+ {
+  "slug": "cyberclash-tournament",
+  "name": "Cyber Clash Tournament",
+  "description": "Explore the maps and always have an eye on your back if you want to stay at the top of the leaderboard.",
+  "categories": [
+   "Multiplayer"
+  ],
+  "durationLabel": "30 min",
+  "durationMin": 30,
+  "minPlayers": 1,
+  "maxPlayers": 6,
+  "videoUrl": "https://www.youtube.com/watch?v=bliuo5iQYTY",
+  "provider": "VEX Play",
+  "providerUrl": "https://vex-play.com/games/cyberclash-tournament/",
+  "image": "/images/games/cyberclash-tournament.webp",
+  "priceCents": 2500,
+  "recommendedAge": "8+"
  },
  {
   "slug": "cyber-shock",
@@ -301,40 +377,8 @@
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
   "image": "/images/games/cyber-shock.webp",
-  "videoUrl": "https://www.youtube.com/watch?v=RlCz-GHCyzs"
- },
- {
-  "slug": "cyberclash",
-  "name": "Cyberclash",
-  "description": "Grab your blasters, shoot your opponents and climb the ranks in this competitive shooter.\n\nExplore massive environements covering different themes. Discover a space station, an ancient temple or a pirate bay.\n\nUse the environment to your advantage, find power-ups and new weapons. Compete against other players in multiple games and become the Champion of the Arena.",
-  "categories": [
-   "Action",
-   "Adventure",
-   "Multiplayer"
-  ],
-  "durationLabel": "Flexible",
-  "minPlayers": 2,
-  "maxPlayers": 10,
-  "videoUrl": "https://www.youtube.com/watch?v=qQX3nCtZXFo",
-  "provider": "VEX Play",
-  "providerUrl": "https://vex-play.com/games/cyberclash-deathmatch-series/",
-  "image": "/images/games/cyberclash.webp"
- },
- {
-  "slug": "cyberclash-tournament",
-  "name": "Cyberclash Tournament",
-  "description": "Explore the maps and always have an eye on your back if you want to stay at the top of the leaderboard.",
-  "categories": [
-   "Multiplayer"
-  ],
-  "durationLabel": "30 min",
-  "durationMin": 30,
-  "minPlayers": 1,
-  "maxPlayers": 6,
-  "videoUrl": "https://www.youtube.com/watch?v=bliuo5iQYTY",
-  "provider": "VEX Play",
-  "providerUrl": "https://vex-play.com/games/cyberclash-tournament/",
-  "image": "/images/games/cyberclash-tournament.webp"
+  "videoUrl": "https://www.youtube.com/watch?v=RlCz-GHCyzs",
+  "priceCents": 1000
  },
  {
   "slug": "dark-z",
@@ -351,7 +395,9 @@
   "videoUrl": "https://www.youtube.com/watch?v=CmXsz1Siv9o",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/dark-z/",
-  "image": "/images/games/dark-z.webp"
+  "image": "/images/games/dark-z.webp",
+  "priceCents": 1300,
+  "recommendedAge": "10+"
  },
  {
   "slug": "dead-ahead",
@@ -370,7 +416,8 @@
   "videoUrl": "https://www.youtube.com/watch?v=ArbOQp6h4So",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
-  "image": "/images/games/dead-ahead.webp"
+  "image": "/images/games/dead-ahead.webp",
+  "priceCents": 1000
  },
  {
   "slug": "dead-corps",
@@ -382,14 +429,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "12+",
-  "durationLabel": "15-30 min",
+  "durationLabel": "30 min",
   "durationMin": 30,
   "minPlayers": 2,
-  "maxPlayers": 12,
+  "maxPlayers": 10,
   "videoUrl": "https://player.vimeo.com/video/1001238885?h=ddbcd8a313",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/deadcorps",
-  "image": "/images/games/dead-corps.webp"
+  "image": "/images/games/dead-corps.webp",
+  "priceCents": 2500
  },
  {
   "slug": "death-squad",
@@ -400,13 +448,16 @@
    "Horror",
    "Multiplayer"
   ],
-  "durationLabel": "Flexible",
+  "durationLabel": "30 min",
   "minPlayers": 1,
   "maxPlayers": 10,
   "videoUrl": "https://www.youtube.com/watch?v=2AVP0BNz_Yc",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/death-squad-series/",
-  "image": "/images/games/death-squad.webp"
+  "image": "/images/games/death-squad.webp",
+  "priceCents": 2500,
+  "durationMin": 30,
+  "recommendedAge": "10+"
  },
  {
   "slug": "dont-scream",
@@ -425,7 +476,8 @@
   "videoUrl": "https://player.vimeo.com/video/1119476433?h=ddbcd8a313",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/dontscream",
-  "image": "/images/games/dont-scream.webp"
+  "image": "/images/games/dont-scream.webp",
+  "priceCents": 2500
  },
  {
   "slug": "dragonfall",
@@ -436,13 +488,16 @@
    "Adventure",
    "Multiplayer"
   ],
-  "durationLabel": "Flexible",
+  "durationLabel": "30 min",
   "minPlayers": 1,
   "maxPlayers": 10,
   "videoUrl": "https://www.youtube.com/watch?v=2xODO-avmXE",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/dragonfall/",
-  "image": "/images/games/dragonfall.webp"
+  "image": "/images/games/dragonfall.webp",
+  "priceCents": 2500,
+  "durationMin": 30,
+  "recommendedAge": "8+"
  },
  {
   "slug": "escape-the-lost-pyramid",
@@ -458,11 +513,12 @@
   "durationLabel": "50-60 min",
   "durationMin": 60,
   "minPlayers": 2,
-  "maxPlayers": 4,
+  "maxPlayers": 2,
   "videoUrl": "https://player.vimeo.com/video/1177759436?h=02a6cc68c8",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/escape-the-lost-pyramid",
-  "image": "/images/games/escape-the-lost-pyramid.webp"
+  "image": "/images/games/escape-the-lost-pyramid.webp",
+  "priceCents": 4000
  },
  {
   "slug": "espionage-express",
@@ -473,14 +529,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "8+",
-  "durationLabel": "10-20 min per Level",
-  "durationMin": 20,
+  "durationLabel": "30 min",
+  "durationMin": 30,
   "minPlayers": 1,
   "maxPlayers": 6,
   "videoUrl": "https://www.youtube.com/watch?v=cqW31TssZMs",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
-  "image": "/images/games/espionage-express.webp"
+  "image": "/images/games/espionage-express.webp",
+  "priceCents": 2500
  },
  {
   "slug": "galactic-arena",
@@ -494,7 +551,53 @@
   "videoUrl": "https://www.youtube.com/watch?v=HsbYsDs9dLQ",
   "provider": "VR Arena Games",
   "providerUrl": "https://vr-arena.games/",
-  "image": "/images/games/galactic-arena.webp"
+  "image": "/images/games/galactic-arena.webp",
+  "priceCents": 2500,
+  "durationMin": 30,
+  "durationLabel": "30 min",
+  "maxPlayers": 10,
+  "minPlayers": 1
+ },
+ {
+  "slug": "game-night",
+  "name": "Game Night",
+  "description": "Put down your controllers and put up your hands to play this action-packed mixed-reality party game! Play solo or as a group, going through a tournament of minigames to see who wins. Play single player for high scores, versus with your friends, or cooperatively for the highest team score.\n\nGame Night contains 7 distinct minigames, all using hand-tracking technology that has players moving about and actively engaging with each other. Wholesome, intuitive and accessible, it's the ultimate experience for get-togethers with friends and family.",
+  "categories": [
+   "Family",
+   "Kids",
+   "Mixed Reality",
+   "Multiplayer"
+  ],
+  "recommendedAge": "7+",
+  "durationLabel": "30 min",
+  "durationMin": 30,
+  "minPlayers": 1,
+  "maxPlayers": 8,
+  "priceCents": 2500,
+  "videoUrl": "https://player.vimeo.com/video/1254262969?h=636e50e6c3",
+  "provider": "Spawnpoint",
+  "providerUrl": "https://spawnpoint.io/games/game-night",
+  "image": "/images/games/game-night.webp"
+ },
+ {
+  "slug": "the-ghoulies",
+  "name": "The Ghoulies",
+  "description": "Your gang has been dared to enter the creepy old house of Old Man Marley, a crazed killer whose victims are said to still haunt its halls.\n\nYour mission sounds simple: get inside, work together, find everything on the list and get out before you're trapped there forever. Search possessed furniture, uncover hidden cubby holes and explore a house where nothing is quite what it seems.\n\nKeep your nerve, stick together and whatever you do...\n\nDON'T OPEN THAT TRAP DOOR!",
+  "categories": [
+   "Family",
+   "Horror",
+   "Multiplayer"
+  ],
+  "recommendedAge": "7+",
+  "durationLabel": "30 min",
+  "minPlayers": 2,
+  "maxPlayers": 6,
+  "videoUrl": "https://player.vimeo.com/video/1233780910?h=1c5a20a2c9",
+  "provider": "Spawnpoint",
+  "providerUrl": "https://spawnpoint.io/games/the-ghoulies",
+  "image": "/images/games/the-ghoulies.webp",
+  "priceCents": 2500,
+  "durationMin": 30
  },
  {
   "slug": "greenium",
@@ -510,7 +613,30 @@
   "videoUrl": "https://www.youtube.com/watch?v=mK2h1VpcMt0",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/greenium/",
-  "image": "/images/games/greenium.webp"
+  "image": "/images/games/greenium.webp",
+  "priceCents": 3000,
+  "recommendedAge": "10+"
+ },
+ {
+  "slug": "the-hallow",
+  "name": "The Hallow",
+  "description": "Your journey takes you back to the 1800s, where a powerful mage entrusts you with a mysterious assignment. Responding to reports of strange and demonic activity in the local area, your team must face relentless hordes of terrifying zombies and ruthless, demonic creatures.\n\nOnly by working together can you survive the chaos.",
+  "categories": [
+   "Action",
+   "Adventure",
+   "Horror",
+   "Multiplayer"
+  ],
+  "recommendedAge": "12+",
+  "durationLabel": "30 min",
+  "durationMin": 30,
+  "minPlayers": 2,
+  "maxPlayers": 2,
+  "videoUrl": "https://player.vimeo.com/video/1140502958?h=ddbcd8a313",
+  "provider": "Spawnpoint",
+  "providerUrl": "https://spawnpoint.io/games/thehallow",
+  "image": "/images/games/the-hallow.webp",
+  "priceCents": 2500
  },
  {
   "slug": "huntervr",
@@ -524,11 +650,12 @@
   "durationLabel": "10 min",
   "durationMin": 10,
   "minPlayers": 2,
-  "maxPlayers": 16,
+  "maxPlayers": 10,
   "videoUrl": "https://player.vimeo.com/video/1095661789?h=ddbcd8a313",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/huntervr",
-  "image": "/images/games/huntervr.webp"
+  "image": "/images/games/huntervr.webp",
+  "priceCents": 1000
  },
  {
   "slug": "insanity-the-haunting",
@@ -545,7 +672,9 @@
   "videoUrl": "https://www.youtube.com/watch?v=FjMr5ZrPXFk",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/insanity-haunting/",
-  "image": "/images/games/insanity-the-haunting.webp"
+  "image": "/images/games/insanity-the-haunting.webp",
+  "priceCents": 2500,
+  "recommendedAge": "12+"
  },
  {
   "slug": "kids-mini-game-collection",
@@ -557,13 +686,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "7+",
-  "durationLabel": "Flexible",
+  "durationLabel": "30 min",
   "minPlayers": 2,
   "maxPlayers": 12,
   "videoUrl": "https://player.vimeo.com/video/1223333177?h=5233f8ae8d",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/kids",
-  "image": "/images/games/kids-mini-game-collection.webp"
+  "image": "/images/games/kids-mini-game-collection.webp",
+  "priceCents": 2500,
+  "durationMin": 30
  },
  {
   "slug": "kitchen-panic",
@@ -573,13 +704,16 @@
    "Family",
    "Multiplayer"
   ],
-  "durationLabel": "Flexible",
+  "durationLabel": "30 min",
   "minPlayers": 1,
   "maxPlayers": 10,
   "videoUrl": "https://www.youtube.com/watch?v=siJqClGjKDY",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/kitchen-panic-series/",
-  "image": "/images/games/kitchen-panic.webp"
+  "image": "/images/games/kitchen-panic.webp",
+  "priceCents": 2500,
+  "durationMin": 30,
+  "recommendedAge": "8+"
  },
  {
   "slug": "kraken-island",
@@ -590,13 +724,16 @@
    "Adventure",
    "Multiplayer"
   ],
-  "durationLabel": "Flexible",
+  "durationLabel": "30 min",
   "minPlayers": 1,
   "maxPlayers": 10,
   "videoUrl": "https://www.youtube.com/watch?v=nbjEFWF2les",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/kraken-island-series/",
-  "image": "/images/games/kraken-island.webp"
+  "image": "/images/games/kraken-island.webp",
+  "priceCents": 2500,
+  "durationMin": 30,
+  "recommendedAge": "8+"
  },
  {
   "slug": "kraken-island-captains-curse",
@@ -614,7 +751,9 @@
   "videoUrl": "https://www.youtube.com/watch?v=sbxA_AG01ns",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/kraken-island-captains-curse/",
-  "image": "/images/games/kraken-island-captains-curse.webp"
+  "image": "/images/games/kraken-island-captains-curse.webp",
+  "priceCents": 2500,
+  "recommendedAge": "8+"
  },
  {
   "slug": "lunarscape",
@@ -624,14 +763,16 @@
    "Escape Room",
    "Multiplayer"
   ],
-  "durationLabel": "15-30 min",
+  "durationLabel": "30 min",
   "durationMin": 30,
   "minPlayers": 1,
   "maxPlayers": 6,
   "videoUrl": "https://www.youtube.com/watch?v=9CRiAuWDMPY",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/lunarscape-breakdown-series/",
-  "image": "/images/games/lunarscape.webp"
+  "image": "/images/games/lunarscape.webp",
+  "priceCents": 2500,
+  "recommendedAge": "8+"
  },
  {
   "slug": "mansion-of-death",
@@ -649,7 +790,9 @@
   "videoUrl": "https://www.youtube.com/watch?v=WAMFeoqDe6Y",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/mansion-of-death/",
-  "image": "/images/games/mansion-of-death.webp"
+  "image": "/images/games/mansion-of-death.webp",
+  "priceCents": 3000,
+  "recommendedAge": "12+"
  },
  {
   "slug": "mask-of-the-pharaoh",
@@ -662,14 +805,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "7+",
-  "durationLabel": "20-25 min",
-  "durationMin": 25,
+  "durationLabel": "30 min",
+  "durationMin": 30,
   "minPlayers": 2,
   "maxPlayers": 6,
   "videoUrl": "https://player.vimeo.com/video/1198368435?h=efda95269f",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/mask-of-the-pharaoh",
-  "image": "/images/games/mask-of-the-pharaoh.webp"
+  "image": "/images/games/mask-of-the-pharaoh.webp",
+  "priceCents": 2500
  },
  {
   "slug": "mission-planet-x",
@@ -688,7 +832,8 @@
   "videoUrl": "https://player.vimeo.com/video/1198368396?h=cc035a2f0d",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/mission-planet-x",
-  "image": "/images/games/mission-planet-x.webp"
+  "image": "/images/games/mission-planet-x.webp",
+  "priceCents": 2500
  },
  {
   "slug": "mission-z",
@@ -706,7 +851,9 @@
   "videoUrl": "https://www.youtube.com/watch?v=VAj6_1Hj2ss",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/mission-z/",
-  "image": "/images/games/mission-z.webp"
+  "image": "/images/games/mission-z.webp",
+  "priceCents": 2500,
+  "recommendedAge": "8+"
  },
  {
   "slug": "mission-z-ii",
@@ -724,7 +871,9 @@
   "videoUrl": "https://www.youtube.com/watch?v=FhoVlrHLfsA",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/mission-z-2/",
-  "image": "/images/games/mission-z-ii.webp"
+  "image": "/images/games/mission-z-ii.webp",
+  "priceCents": 2500,
+  "recommendedAge": "8+"
  },
  {
   "slug": "monkey-madness",
@@ -736,14 +885,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "6+",
-  "durationLabel": "5-20 min per Level",
-  "durationMin": 20,
+  "durationLabel": "30 min",
+  "durationMin": 30,
   "minPlayers": 1,
   "maxPlayers": 8,
   "videoUrl": "https://www.youtube.com/watch?v=pNNqvf0tll8",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
-  "image": "/images/games/monkey-madness.webp"
+  "image": "/images/games/monkey-madness.webp",
+  "priceCents": 2500
  },
  {
   "slug": "nanoclash",
@@ -754,13 +904,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "12+",
-  "durationLabel": "Flexible",
+  "durationLabel": "30 min",
   "minPlayers": 2,
   "maxPlayers": 16,
   "videoUrl": "https://player.vimeo.com/video/1198368471?h=69f7200f40",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/nanoclash",
-  "image": "/images/games/nanoclash.webp"
+  "image": "/images/games/nanoclash.webp",
+  "priceCents": 2500,
+  "durationMin": 30
  },
  {
   "slug": "party-playland",
@@ -772,13 +924,16 @@
    "Kids",
    "Multiplayer"
   ],
-  "durationLabel": "Flexible",
+  "durationLabel": "30 min",
   "minPlayers": 1,
   "maxPlayers": 10,
   "videoUrl": "https://www.youtube.com/watch?v=G7fG7VaoOMc",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/party-playland-series/",
-  "image": "/images/games/party-playland.webp"
+  "image": "/images/games/party-playland.webp",
+  "priceCents": 2500,
+  "durationMin": 30,
+  "recommendedAge": "6+"
  },
  {
   "slug": "party-ship",
@@ -799,7 +954,29 @@
   "videoUrl": "https://player.vimeo.com/video/1187023614?h=fc37329b12",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/party-ship",
-  "image": "/images/games/party-ship.webp"
+  "image": "/images/games/party-ship.webp",
+  "priceCents": 1000
+ },
+ {
+  "slug": "the-parvus-box",
+  "name": "The Parvus Box",
+  "description": "We need you for a small experiment...\n\nYou have volunteered to test an experimental device capable of shrinking you down to microscopic size. When the experiment goes wrong, you'll have to work together and solve collaborative puzzles to return to normal size.",
+  "categories": [
+   "Adventure",
+   "Escape Room",
+   "Family",
+   "Multiplayer"
+  ],
+  "recommendedAge": "10+",
+  "durationLabel": "45-55 min",
+  "durationMin": 55,
+  "minPlayers": 2,
+  "maxPlayers": 6,
+  "videoUrl": "https://player.vimeo.com/video/1008766434?h=fade532244",
+  "provider": "Spawnpoint",
+  "providerUrl": "https://spawnpoint.io/games/parvus-box",
+  "image": "/images/games/the-parvus-box.webp",
+  "priceCents": 4000
  },
  {
   "slug": "pixel-hack",
@@ -809,13 +986,15 @@
    "Action",
    "Multiplayer"
   ],
-  "durationLabel": "Flexible",
+  "durationLabel": "30 min",
   "minPlayers": 1,
   "maxPlayers": 4,
   "videoUrl": "https://www.youtube.com/watch?v=oCtL-xLxd44",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/pixel-hack/",
-  "image": "/images/games/pixel-hack.webp"
+  "image": "/images/games/pixel-hack.webp",
+  "priceCents": 2500,
+  "durationMin": 30
  },
  {
   "slug": "plush-rush",
@@ -828,13 +1007,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "7+",
-  "durationLabel": "Flexible",
+  "durationLabel": "30 min",
   "minPlayers": 1,
   "maxPlayers": 6,
   "videoUrl": "https://player.vimeo.com/video/1045677099?h=ddbcd8a313",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/plush-rush",
-  "image": "/images/games/plush-rush.webp"
+  "image": "/images/games/plush-rush.webp",
+  "priceCents": 2500,
+  "durationMin": 30
  },
  {
   "slug": "portal-arcade",
@@ -846,14 +1027,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "8+",
-  "durationLabel": "15-60 min",
-  "durationMin": 60,
+  "durationLabel": "30 min",
+  "durationMin": 30,
   "minPlayers": 2,
-  "maxPlayers": 16,
+  "maxPlayers": 10,
   "videoUrl": "https://www.youtube.com/watch?v=6r62iD4ioK4",
   "provider": "VR Arena Games",
   "providerUrl": "https://vr-arena.games/",
-  "image": "/images/games/portal-arcade.webp"
+  "image": "/images/games/portal-arcade.webp",
+  "priceCents": 2500
  },
  {
   "slug": "portal-mafia",
@@ -864,14 +1046,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "16+",
-  "durationLabel": "15-30 min",
+  "durationLabel": "30 min",
   "durationMin": 30,
   "minPlayers": 2,
-  "maxPlayers": 16,
+  "maxPlayers": 10,
   "videoUrl": "https://www.youtube.com/watch?v=UKSFK29d6Gk",
   "provider": "VR Arena Games",
   "providerUrl": "https://vr-arena.games/",
-  "image": "/images/games/portal-mafia.webp"
+  "image": "/images/games/portal-mafia.webp",
+  "priceCents": 2500
  },
  {
   "slug": "portal-strike",
@@ -882,14 +1065,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "16+",
-  "durationLabel": "15-60 min",
-  "durationMin": 60,
+  "durationLabel": "30 min",
+  "durationMin": 30,
   "minPlayers": 2,
-  "maxPlayers": 16,
+  "maxPlayers": 10,
   "videoUrl": "https://www.youtube.com/watch?v=y4ANihe4_cA",
   "provider": "VR Arena Games",
   "providerUrl": "https://vr-arena.games/",
-  "image": "/images/games/portal-strike.webp"
+  "image": "/images/games/portal-strike.webp",
+  "priceCents": 2500
  },
  {
   "slug": "portal-zombie",
@@ -901,14 +1085,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "16+",
-  "durationLabel": "15-30 min",
+  "durationLabel": "30 min",
   "durationMin": 30,
   "minPlayers": 2,
-  "maxPlayers": 16,
+  "maxPlayers": 10,
   "videoUrl": "https://www.youtube.com/watch?v=-rsCaHHF53I",
   "provider": "VR Arena Games",
   "providerUrl": "https://vr-arena.games/",
-  "image": "/images/games/portal-zombie.webp"
+  "image": "/images/games/portal-zombie.webp",
+  "priceCents": 2500
  },
  {
   "slug": "precise-force",
@@ -925,7 +1110,9 @@
   "videoUrl": "https://www.youtube.com/watch?v=POBHw57tUdg",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/precise-force/",
-  "image": "/images/games/precise-force.webp"
+  "image": "/images/games/precise-force.webp",
+  "priceCents": 3000,
+  "recommendedAge": "12+"
  },
  {
   "slug": "prismatic-tower",
@@ -941,11 +1128,12 @@
   "durationLabel": "45-55 min",
   "durationMin": 55,
   "minPlayers": 2,
-  "maxPlayers": 4,
+  "maxPlayers": 2,
   "videoUrl": "https://player.vimeo.com/video/1251308334?h=9e23fe461e",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/prismatic-tower",
-  "image": "/images/games/prismatic-tower.webp"
+  "image": "/images/games/prismatic-tower.webp",
+  "priceCents": 3000
  },
  {
   "slug": "quantum-arena",
@@ -956,14 +1144,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "8+",
-  "durationLabel": "6-12 min per Level",
-  "durationMin": 12,
+  "durationLabel": "30 min",
+  "durationMin": 30,
   "minPlayers": 2,
   "maxPlayers": 6,
   "videoUrl": "https://www.youtube.com/watch?v=xy1wIvrTvqA",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
-  "image": "/images/games/quantum-arena.webp"
+  "image": "/images/games/quantum-arena.webp",
+  "priceCents": 2500
  },
  {
   "slug": "re-coil",
@@ -974,13 +1163,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "7+",
-  "durationLabel": "Flexible",
+  "durationLabel": "30 min",
   "minPlayers": 2,
-  "maxPlayers": 20,
+  "maxPlayers": 10,
   "videoUrl": "https://player.vimeo.com/video/830184042?h=ddbcd8a313",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/recoil",
-  "image": "/images/games/re-coil.webp"
+  "image": "/images/games/re-coil.webp",
+  "priceCents": 2500,
+  "durationMin": 30
  },
  {
   "slug": "riddle-of-ruins",
@@ -1000,7 +1191,8 @@
   "videoUrl": "https://player.vimeo.com/video/1057553450?h=fade532244",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/riddle-of-ruins",
-  "image": "/images/games/riddle-of-ruins.webp"
+  "image": "/images/games/riddle-of-ruins.webp",
+  "priceCents": 3000
  },
  {
   "slug": "roboclash",
@@ -1011,13 +1203,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "12+",
-  "durationLabel": "Flexible",
+  "durationLabel": "30 min",
   "minPlayers": 1,
   "maxPlayers": 8,
   "videoUrl": "https://player.vimeo.com/video/1198368524?h=6c30e8f3f8",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/roboclash",
-  "image": "/images/games/roboclash.webp"
+  "image": "/images/games/roboclash.webp",
+  "priceCents": 2500,
+  "durationMin": 30
  },
  {
   "slug": "rotten-apple",
@@ -1030,13 +1224,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "18+",
-  "durationLabel": "Flexible",
+  "durationLabel": "30 min",
   "minPlayers": 2,
-  "maxPlayers": 6,
+  "maxPlayers": 2,
   "videoUrl": "https://player.vimeo.com/video/1036499818?h=ddbcd8a313",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/rotten-apple",
-  "image": "/images/games/rotten-apple.webp"
+  "image": "/images/games/rotten-apple.webp",
+  "priceCents": 2500,
+  "durationMin": 30
  },
  {
   "slug": "rush-z",
@@ -1054,7 +1250,9 @@
   "videoUrl": "https://www.youtube.com/watch?v=PYYGqW_yvBw",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/rush-z/",
-  "image": "/images/games/rush-z.webp"
+  "image": "/images/games/rush-z.webp",
+  "priceCents": 1500,
+  "recommendedAge": "8+"
  },
  {
   "slug": "school-of-magic",
@@ -1071,7 +1269,9 @@
   "videoUrl": "https://www.youtube.com/watch?v=17yPTcsQKSk",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/school-of-magic/",
-  "image": "/images/games/school-of-magic.webp"
+  "image": "/images/games/school-of-magic.webp",
+  "priceCents": 3000,
+  "recommendedAge": "8+"
  },
  {
   "slug": "sherlocks-journey",
@@ -1088,7 +1288,9 @@
   "videoUrl": "https://www.youtube.com/watch?v=0Pfy6hE4If4",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/sherlock-journey/",
-  "image": "/images/games/sherlocks-journey.webp"
+  "image": "/images/games/sherlocks-journey.webp",
+  "priceCents": 3000,
+  "recommendedAge": "8+"
  },
  {
   "slug": "sintclair-vs-dracula",
@@ -1100,14 +1302,16 @@
    "Horror",
    "Multiplayer"
   ],
-  "durationLabel": "10-90 min",
-  "durationMin": 60,
+  "durationLabel": "30 min",
+  "durationMin": 30,
   "minPlayers": 1,
   "maxPlayers": 10,
   "videoUrl": "https://www.youtube.com/watch?v=nKGlaHHors8",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/sintclair-vs-dracula/",
-  "image": "/images/games/sintclair-vs-dracula.webp"
+  "image": "/images/games/sintclair-vs-dracula.webp",
+  "priceCents": 2500,
+  "recommendedAge": "12+"
  },
  {
   "slug": "smurfs-blueberry-battle",
@@ -1121,14 +1325,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "7+",
-  "durationLabel": "5-15 min",
-  "durationMin": 15,
+  "durationLabel": "30 min",
+  "durationMin": 30,
   "minPlayers": 2,
   "maxPlayers": 10,
   "videoUrl": "https://player.vimeo.com/video/1067327653?h=fade532244",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/smurfs-blueberry-battle",
-  "image": "/images/games/smurfs-blueberry-battle.webp"
+  "image": "/images/games/smurfs-blueberry-battle.webp",
+  "priceCents": 2500
  },
  {
   "slug": "space-academy",
@@ -1137,13 +1342,16 @@
   "categories": [
    "Multiplayer"
   ],
-  "durationLabel": "Flexible",
+  "durationLabel": "30 min",
   "minPlayers": 1,
   "maxPlayers": 10,
   "videoUrl": "https://www.youtube.com/watch?v=iOeyu-Q1luk",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/space-academy/",
-  "image": "/images/games/space-academy.webp"
+  "image": "/images/games/space-academy.webp",
+  "priceCents": 2500,
+  "durationMin": 30,
+  "recommendedAge": "8+"
  },
  {
   "slug": "star-force",
@@ -1157,11 +1365,12 @@
   "durationLabel": "35-45 min",
   "durationMin": 45,
   "minPlayers": 1,
-  "maxPlayers": 8,
+  "maxPlayers": 2,
   "videoUrl": "https://player.vimeo.com/video/1243748111?h=906bd93aad",
   "provider": "Spawnpoint",
   "providerUrl": "https://spawnpoint.io/games/star-force",
-  "image": "/images/games/star-force.webp"
+  "image": "/images/games/star-force.webp",
+  "priceCents": 3000
  },
  {
   "slug": "superhero-escape-room",
@@ -1178,7 +1387,9 @@
   "videoUrl": "https://www.youtube.com/watch?v=KwRZbvWAoQE",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/superhero-escape-room/",
-  "image": "/images/games/superhero-escape-room.webp"
+  "image": "/images/games/superhero-escape-room.webp",
+  "priceCents": 3000,
+  "recommendedAge": "8+"
  },
  {
   "slug": "temple-quest",
@@ -1188,14 +1399,16 @@
    "Adventure",
    "Multiplayer"
   ],
-  "durationLabel": "15-30 min",
+  "durationLabel": "30 min",
   "durationMin": 30,
   "minPlayers": 1,
   "maxPlayers": 6,
   "videoUrl": "https://www.youtube.com/watch?v=i1JoRNy2-wM",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/temple-quest-series/",
-  "image": "/images/games/temple-quest.webp"
+  "image": "/images/games/temple-quest.webp",
+  "priceCents": 3000,
+  "recommendedAge": "8+"
  },
  {
   "slug": "terminator-uprising",
@@ -1213,85 +1426,8 @@
   "videoUrl": "https://www.youtube.com/watch?v=w1-JEMy2CDU",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
-  "image": "/images/games/terminator-uprising.webp"
- },
- {
-  "slug": "the-break-in",
-  "name": "The Break-In",
-  "description": "Crompton Bank. Middle of the night. A heavily armed gang hits hard and vanishes without a trace. What they left behind? A breached vault... and a trail of questions. You're part of an elite Special Forces unit: together, you'll investigate the scene, track digital evidence and unravel the gang's next move before they strike again.\n\nTeamwork is your only weapon.",
-  "categories": [
-   "Action",
-   "Adventure",
-   "Escape Room",
-   "Multiplayer"
-  ],
-  "recommendedAge": "12+",
-  "durationLabel": "30 min",
-  "durationMin": 30,
-  "minPlayers": 2,
-  "maxPlayers": 8,
-  "videoUrl": "https://player.vimeo.com/video/1198386977?h=b5a8b36662",
-  "provider": "Spawnpoint",
-  "providerUrl": "https://spawnpoint.io/games/the-breakin",
-  "image": "/images/games/the-break-in.webp"
- },
- {
-  "slug": "the-ghoulies",
-  "name": "The Ghoulies",
-  "description": "Your gang has been dared to enter the creepy old house of Old Man Marley, a crazed killer whose victims are said to still haunt its halls.\n\nYour mission sounds simple: get inside, work together, find everything on the list and get out before you're trapped there forever. Search possessed furniture, uncover hidden cubby holes and explore a house where nothing is quite what it seems.\n\nKeep your nerve, stick together and whatever you do...\n\nDON'T OPEN THAT TRAP DOOR!",
-  "categories": [
-   "Family",
-   "Horror",
-   "Multiplayer"
-  ],
-  "recommendedAge": "7+",
-  "durationLabel": "Flexible",
-  "minPlayers": 2,
-  "maxPlayers": 6,
-  "videoUrl": "https://player.vimeo.com/video/1233780910?h=1c5a20a2c9",
-  "provider": "Spawnpoint",
-  "providerUrl": "https://spawnpoint.io/games/the-ghoulies",
-  "image": "/images/games/the-ghoulies.webp"
- },
- {
-  "slug": "the-hallow",
-  "name": "The Hallow",
-  "description": "Your journey takes you back to the 1800s, where a powerful mage entrusts you with a mysterious assignment. Responding to reports of strange and demonic activity in the local area, your team must face relentless hordes of terrifying zombies and ruthless, demonic creatures.\n\nOnly by working together can you survive the chaos.",
-  "categories": [
-   "Action",
-   "Adventure",
-   "Horror",
-   "Multiplayer"
-  ],
-  "recommendedAge": "12+",
-  "durationLabel": "30 min",
-  "durationMin": 30,
-  "minPlayers": 2,
-  "maxPlayers": 8,
-  "videoUrl": "https://player.vimeo.com/video/1140502958?h=ddbcd8a313",
-  "provider": "Spawnpoint",
-  "providerUrl": "https://spawnpoint.io/games/thehallow",
-  "image": "/images/games/the-hallow.webp"
- },
- {
-  "slug": "the-parvus-box",
-  "name": "The Parvus Box",
-  "description": "We need you for a small experiment...\n\nYou have volunteered to test an experimental device capable of shrinking you down to microscopic size. When the experiment goes wrong, you'll have to work together and solve collaborative puzzles to return to normal size.",
-  "categories": [
-   "Adventure",
-   "Escape Room",
-   "Family",
-   "Multiplayer"
-  ],
-  "recommendedAge": "All ages",
-  "durationLabel": "45-55 min",
-  "durationMin": 55,
-  "minPlayers": 2,
-  "maxPlayers": 6,
-  "videoUrl": "https://player.vimeo.com/video/1008766434?h=fade532244",
-  "provider": "Spawnpoint",
-  "providerUrl": "https://spawnpoint.io/games/parvus-box",
-  "image": "/images/games/the-parvus-box.webp"
+  "image": "/images/games/terminator-uprising.webp",
+  "priceCents": 1000
  },
  {
   "slug": "trials-of-atlantis",
@@ -1310,7 +1446,8 @@
   "videoUrl": "https://www.youtube.com/watch?v=uoMs05AtEYU",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
-  "image": "/images/games/trials-of-atlantis.webp"
+  "image": "/images/games/trials-of-atlantis.webp",
+  "priceCents": 1500
  },
  {
   "slug": "versus",
@@ -1321,14 +1458,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "6+",
-  "durationLabel": "3-15 min",
-  "durationMin": 15,
+  "durationLabel": "10 min",
+  "durationMin": 10,
   "minPlayers": 2,
   "maxPlayers": 8,
   "videoUrl": "https://www.youtube.com/watch?v=sFNROwf8XCM",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
-  "image": "/images/games/versus.webp"
+  "image": "/images/games/versus.webp",
+  "priceCents": 1000
  },
  {
   "slug": "vr-birthday-party",
@@ -1345,7 +1483,10 @@
   "videoUrl": "https://www.youtube.com/watch?v=Wsz-x_USIyc",
   "provider": "VR Arena Games",
   "providerUrl": "https://vr-arena.games/",
-  "image": "/images/games/vr-birthday-party.webp"
+  "image": "/images/games/vr-birthday-party.webp",
+  "priceCents": 2500,
+  "durationMin": 30,
+  "durationLabel": "30 min"
  },
  {
   "slug": "vr-party-games",
@@ -1357,14 +1498,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "6+",
-  "durationLabel": "5-25 min",
-  "durationMin": 25,
+  "durationLabel": "30 min",
+  "durationMin": 30,
   "minPlayers": 2,
   "maxPlayers": 16,
   "videoUrl": "https://www.youtube.com/watch?v=JJLfDMLlSlw",
   "provider": "VR Arena Games",
   "providerUrl": "https://vr-arena.games/",
-  "image": "/images/games/vr-party-games.webp"
+  "image": "/images/games/vr-party-games.webp",
+  "priceCents": 2500
  },
  {
   "slug": "wayfinders",
@@ -1380,7 +1522,8 @@
   "videoUrl": "https://www.youtube.com/watch?v=iotxmLcCR6w",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
-  "image": "/images/games/wayfinders.webp"
+  "image": "/images/games/wayfinders.webp",
+  "priceCents": 2500
  },
  {
   "slug": "wizard-academy",
@@ -1393,14 +1536,15 @@
    "Multiplayer"
   ],
   "recommendedAge": "8+",
-  "durationLabel": "5-20 min per Level",
-  "durationMin": 20,
+  "durationLabel": "10 min",
+  "durationMin": 10,
   "minPlayers": 1,
   "maxPlayers": 8,
   "videoUrl": "https://www.youtube.com/watch?v=e166JrKFv90",
   "provider": "Hero Zone VR",
   "providerUrl": "https://www.herozonevr.com/games",
-  "image": "/images/games/wizard-academy.webp"
+  "image": "/images/games/wizard-academy.webp",
+  "priceCents": 1000
  },
  {
   "slug": "zombie-urban-factory",
@@ -1419,6 +1563,8 @@
   "videoUrl": "https://www.youtube.com/watch?v=cH3yee9M2GU",
   "provider": "VEX Play",
   "providerUrl": "https://vex-play.com/games/zombie-urban-factory/",
-  "image": "/images/games/zombie-urban-factory.webp"
+  "image": "/images/games/zombie-urban-factory.webp",
+  "priceCents": 1500,
+  "recommendedAge": "12+"
  }
 ]
