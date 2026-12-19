@@ -109,9 +109,11 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
           ) : (
             <p className="mt-5 text-sm text-muted">Contact us for rates and availability.</p>
           )}
-          <Link href="/pricing" className="btn btn-ghost btn-sm mt-5 w-full">
-            View all pricing
-          </Link>
+          {exp.bookable && (
+            <Link href="/pricing" className="btn btn-ghost btn-sm mt-5 w-full">
+              View all pricing
+            </Link>
+          )}
         </Reveal>
       </section>
 

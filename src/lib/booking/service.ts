@@ -144,7 +144,7 @@ export async function findBookingForCustomer(bookingNumber: string, token: strin
  * Step 2 of checkout. With Stripe configured, creates a Checkout Session.
  * Otherwise the booking becomes a "requested" reservation awaiting admin approval (no fake payment).
  */
-export async function startCheckout(bookingNumber: string, token: string) {
+export async function startCheckout(bookingNumber: string, token: string, payInPerson = false) {
   await connectDB();
   const booking = await Booking.findOne({ bookingNumber });
   if (!booking || booking.publicToken !== token) throw new HttpError(404, "Booking not found.");
@@ -156,7 +156,7 @@ export async function startCheckout(bookingNumber: string, token: string) {
   }
   const settings = await loadBookingSettings();
 
-  const payOnline = settings.onlinePaymentsEnabled && isStripeConfigured() && booking.pricing.totalCents > 0;
+  const payOnline = !payInPerson && settings.onlinePaymentsEnabled && isStripeConfigured() && booking.pricing.totalCents > 0;
   if (!payOnline) {
     booking.status = "requested";
     booking.paymentStatus = booking.pricing.totalCents > 0 || booking.pricing.priceTbc ? "pay_at_venue" : "unpaid";

@@ -124,6 +124,8 @@ export type PricingPlanDTO = {
   kind: string;
   featured: boolean;
   days?: number[];
+  /** e.g. "ride": shown as "/ ride" instead of "/ session". */
+  unitLabel?: string;
 };
 export type PromotionDTO = {
   _id?: string;
@@ -207,7 +209,7 @@ export const getPublishedGames = unstable_cache(
       STARTER_GAMES,
       "games",
     ),
-  ["games-published-v3"],
+  ["games-published-v4"],
   { tags: [TAGS.games], revalidate: REVALIDATE },
 );
 
@@ -227,7 +229,7 @@ export const getPricingPlans = unstable_cache(
       DEFAULT_PRICING_PLANS as PricingPlanDTO[],
       "pricing",
     ),
-  ["pricing-plans-v2"],
+  ["pricing-plans-v3"],
   { tags: [TAGS.pricing], revalidate: REVALIDATE },
 );
 

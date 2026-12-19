@@ -5,7 +5,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Icon } from "@/components/ui/Icon";
-import { getExperiences, getPricingPlans, getSettings } from "@/lib/data";
+import { getExperiences, getPricingPlans, getPublishedGames, getSettings } from "@/lib/data";
 import { IMG } from "@/lib/defaults";
 import { formatCAD } from "@/lib/utils";
 
@@ -18,7 +18,9 @@ export const metadata: Metadata = {
 const KIND_LABEL: Record<string, string> = { group: "Group Packages", birthday: "Birthday Packages", seasonal: "Seasonal Offers" };
 
 export default async function PricingPage() {
-  const [plans, experiences, settings] = await Promise.all([getPricingPlans(), getExperiences(), getSettings()]);
+  const [plans, experiences, settings, games] = await Promise.all([getPricingPlans(), getExperiences(), getSettings(), getPublishedGames()]);
+  const gamePrices = games.map((g) => g.priceCents).filter((c): c is number => c != null);
+  const arena = experiences.find((e) => e.slug === "vr-arena");
   const standard = plans.filter((p) => p.kind === "standard");
   const extraKinds = ["group", "birthday", "seasonal"].filter((k) => plans.some((p) => p.kind === k));
 
@@ -26,7 +28,7 @@ export default async function PricingPage() {
     <>
       <PageHero eyebrow="Pricing" title="Simple" accent="Pricing" subtitle="All prices in Canadian dollars (CAD)." image={IMG.action} imageAlt="VR players in action at XVR" />
 
-      {plans.length === 0 ? (
+      {plans.length === 0 && gamePrices.length === 0 ? (
         <section className="container-x pt-16">
           <Reveal className="card-neon mx-auto max-w-3xl p-8 text-center sm:p-12">
             <p className="eyebrow text-sm">Coming soon</p>
@@ -49,6 +51,28 @@ export default async function PricingPage() {
         <>
           <section className="container-x pt-16">
             <div className="space-y-12">
+              {gamePrices.length > 0 && arena && (
+                <div>
+                  <div className="mb-5 flex items-center gap-3">
+                    <Icon name={arena.icon} className="size-8 text-cyan" />
+                    <h2 className="font-display text-3xl font-bold uppercase">{arena.name}</h2>
+                  </div>
+                  <Reveal className="card-neon is-red flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <p>
+                        <span className="font-orbitron text-4xl font-semibold text-cyan text-glow-cyan">
+                          {formatCAD(Math.min(...gamePrices))} to {formatCAD(Math.max(...gamePrices))}
+                        </span>
+                        <span className="ml-2 text-sm text-muted">/ person</span>
+                      </p>
+                      <p className="mt-2 text-sm text-muted">Price depends on the game you choose. Each game page shows its price, duration and player limits.</p>
+                    </div>
+                    <Link href="/games" className="btn btn-red shrink-0">
+                      <CalendarDays className="size-5" aria-hidden="true" /> Book Now
+                    </Link>
+                  </Reveal>
+                </div>
+              )}
               {experiences
                 .filter((e) => standard.some((p) => p.experience === e.slug))
                 .map((exp) => (
@@ -112,11 +136,11 @@ function PlanCard({
       <h3 className="font-display text-2xl font-bold uppercase">{plan.name}</h3>
       <p className="mt-3">
         <span className="font-orbitron text-4xl font-semibold text-cyan text-glow-cyan">{formatCAD(plan.priceCents)}</span>
-        <span className="ml-2 text-sm text-muted">/ {plan.unit === "person" ? "person" : plan.durationMin === 60 ? "hour" : "session"}</span>
+        <span className="ml-2 text-sm text-muted">/ {plan.unitLabel ?? (plan.unit === "person" ? "person" : plan.durationMin === 60 ? "hour" : plan.durationMin === 30 ? "30 min" : "session")}</span>
       </p>
       <ul className="mt-5 space-y-2 text-sm text-muted">
         <li className="flex items-center gap-2">
-          <Clock className="size-4 text-cyan" aria-hidden="true" /> {plan.durationMin === 60 ? "Per hour" : `${plan.durationMin} minute session`}
+          <Clock className="size-4 text-cyan" aria-hidden="true" /> {plan.unitLabel === "ride" ? "Per ride" : plan.durationMin === 60 ? "60 minutes" : `${plan.durationMin} minutes`}
         </li>
         <li className="flex items-center gap-2">
           <Users className="size-4 text-cyan" aria-hidden="true" />

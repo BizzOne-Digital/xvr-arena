@@ -286,12 +286,12 @@ export function BookingWizard({
     }
   }
 
-  async function checkout() {
+  async function checkout(payInPerson = false) {
     if (!hold) return;
     setLoading(true);
     setError(null);
     try {
-      const res = await postJson<{ mode: string; redirectUrl: string }>("/api/booking/checkout", { bookingNumber: hold.bookingNumber, token: hold.token });
+      const res = await postJson<{ mode: string; redirectUrl: string }>("/api/booking/checkout", { bookingNumber: hold.bookingNumber, token: hold.token, payInPerson });
       window.location.assign(res.redirectUrl);
     } catch (e) {
       setError((e as Error).message);
@@ -717,8 +717,8 @@ export function BookingWizard({
               <p className="font-orbitron text-3xl text-glow-cyan text-cyan sm:text-5xl">{quote.priceTbc ? "To be confirmed" : formatCAD(quote.totalCents)}</p>
               <p className="mt-4 text-sm text-muted">
                 {payOnline && !quote.priceTbc
-                  ? "You'll be redirected to Stripe's secure checkout. Your booking is confirmed once payment is verified."
-                  : "Submit your booking request and our team will confirm your session. Payment is collected at the venue."}
+                  ? "Pay securely online now, or choose to pay in person at the venue."
+                  : "Book now and pay at the venue when you arrive. Our team will confirm your session."}
               </p>
               <p className="mt-3 flex items-center justify-center gap-2 text-xs text-muted">
                 <ShieldCheck className="size-4 text-cyan" aria-hidden="true" /> Card details are never stored by XVR.
@@ -762,10 +762,17 @@ export function BookingWizard({
           </button>
         )}
         {step === 7 && (
-          <button type="button" className="btn btn-red" disabled={loading || (remainingMs != null && remainingMs <= 0)} onClick={checkout}>
-            {loading ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : payOnline ? <CreditCard className="size-5" aria-hidden="true" /> : <Check className="size-5" aria-hidden="true" />}
-            {payOnline && !quote?.priceTbc ? "Pay securely" : "Submit booking request"}
-          </button>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            {payOnline && !quote?.priceTbc && (
+              <button type="button" className="btn btn-ghost" disabled={loading || (remainingMs != null && remainingMs <= 0)} onClick={() => checkout(true)}>
+                <Check className="size-5" aria-hidden="true" /> Pay in person
+              </button>
+            )}
+            <button type="button" className="btn btn-red" disabled={loading || (remainingMs != null && remainingMs <= 0)} onClick={() => checkout()}>
+              {loading ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : payOnline ? <CreditCard className="size-5" aria-hidden="true" /> : <Check className="size-5" aria-hidden="true" />}
+              {payOnline && !quote?.priceTbc ? "Pay online now" : "Book now, pay in person"}
+            </button>
+          </div>
         )}
       </div>
     </div>
